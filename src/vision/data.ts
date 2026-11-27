@@ -224,6 +224,8 @@ export interface Work {
   id: string;
   title: string;
   venue: string;
+  /** What I did on the project, shown on the card. */
+  role: string;
   line: string;
   image: string;
   alt: string;
@@ -245,6 +247,7 @@ export const works: Work[] = [
     id: "productive-discussion-moves",
     title: "Productive Discussion Moves",
     venue: "LAK ’26, IEEE ICALT ’26",
+    role: "First author · built the coding scheme, NLP pipeline, and statistical models",
     // LAK abstract
     line: "Productive ethical discussion is grounded not only in reasoning and justification but also in the constructive integration of emotional expression.",
     image: thumb("pic.C.Productive Discussion.png"),
@@ -267,6 +270,7 @@ export const works: Work[] = [
     id: "agent-roles-in-deliberation",
     title: "AI in Deliberation",
     venue: "M.A. thesis, KAEIM ’26 Best Paper, UIST ’25 Adjunct",
+    role: "First author · designed the study and built the LLM agents",
     // SoP
     line: "What role generative AI agents should play in deliberation to foster constructive dialogue.",
     image: thumb("pic.C.논쟁문제 의사결정.png"),
@@ -288,6 +292,7 @@ export const works: Work[] = [
     id: "ai-ethics-games",
     title: "AI Ethics Through Play",
     venue: "AIED ’25, ICLS ’25",
+    role: "Designed the tabletop game cards · built the digital game",
     // AIED + ICLS abstracts
     line: "A digital game and a tabletop role-playing game that engage players in moral reasoning and collective decision-making about killer robots.",
     image: thumb("pic.C.Dilemmas in.png"),
@@ -330,3 +335,46 @@ export const otherWork: { title: string; venue: string; href: string }[] = [
     href: "https://doi.org/10.58459/icce.2024.5029",
   },
 ];
+
+// ---------------------------------------------------------------- about ----
+
+export const identity = {
+  name: "Kyuwon Kim",
+  photo: "/casual_profile.jpg",
+  line: "Learning sciences & HCI researcher · M.A., Ewha Womans University",
+};
+
+export const about = {
+  bio: [
+    "I’m Kyuwon, a researcher who studies how people think together and designs the tools that help them do it. I earned my M.A. in Educational Technology at Ewha Womans University, where I worked in the Interaction Design for Learning Lab with Prof. Hyo-Jeong So. My undergraduate degrees in educational technology and software engineering let me move between studying learners and building for them.",
+    "My work looks at how thinking unfolds—and sometimes breaks down—when groups talk through contested issues. I analyse those conversations closely, then turn what I find into games, LLM agents, and learning environments that keep the dialogue going.",
+    "Outside research, I enjoy listening to people’s stories, tinkering with design, and watching Let’s Play videos.",
+  ],
+  now: [
+    "Applying to Ph.D. programs for Fall 2027",
+    "Museum educator, Seoul Robot & AI Museum",
+  ],
+  skills: [
+    {
+      label: "Research",
+      items: ["Discourse & learning analytics", "Mixed-effects models, HMMs, ONA", "NLP: Sentence-BERT, BERTopic", "User studies & experiments"],
+    },
+    {
+      label: "Design",
+      items: ["Dialogic & serious game design", "Learning experience design", "Conversational agent design", "Figma"],
+    },
+    {
+      label: "Build",
+      items: ["Python, R, MySQL", "LLM agents with LangChain", "React & TypeScript", "Machine learning"],
+    },
+  ],
+  education: [
+    { degree: "M.A. in Educational Technology", place: "Ewha Womans University", period: "2025–2026" },
+    { degree: "B.A. in Educational Technology & B.E. in Software", place: "Ewha Womans University", period: "2021–2025" },
+  ],
+  honors: [
+    { title: "Best Student Paper Nominee & IEEE TCLT Student Award", place: "ICALT 2026" },
+    { title: "Best Paper Award", place: "KAEIM 2026" },
+    { title: "Best Poster Design Award", place: "ICCE 2024" },
+  ],
+};

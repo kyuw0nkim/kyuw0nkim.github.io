@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteData } from "@/data/siteData";
 import {
+  about,
+  identity,
   CASE,
   PIVOT_INDEX,
   anchorOrder,
@@ -596,6 +598,7 @@ export default function App() {
         </a>
         <nav className="top__nav" aria-label="Primary">
           <a href="#work">Work</a>
+          <a href="#about">About</a>
           <a href="/#/publications" target="_blank" rel="noopener">
             Publications
           </a>
@@ -611,6 +614,13 @@ export default function App() {
       ) : (
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
+          <a href="#about" className="who">
+            <img src={identity.photo} alt="" className="who__photo" width={44} height={44} />
+            <span className="who__text">
+              <span className="who__name">{identity.name}</span>
+              <span className="who__line">{identity.line}</span>
+            </span>
+          </a>
           <div id="hero-title">
             <Headline force={mode === "tracing" || mode === "shaping" ? mode : null} />
           </div>
@@ -653,6 +663,10 @@ export default function App() {
                     </span>
                     <span className="wcard__title">{w.title}</span>
                     <span className="wcard__venue">{w.venue}</span>
+                    <span className="wcard__role">
+                      <span className="wcard__role-label">My role</span>
+                      {w.role}
+                    </span>
                     <span className="wcard__line">{w.line}</span>
                     <span className="link">
                       Case study <span aria-hidden="true">›</span>
@@ -705,6 +719,65 @@ export default function App() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="about" className="about" aria-labelledby="about-title">
+          <h2 id="about-title" className="sec-title">
+            About
+          </h2>
+          <div className="about__intro">
+            <img src={identity.photo} alt="Portrait of Kyuwon Kim" className="about__photo" loading="lazy" />
+            <div className="about__bio">
+              {about.bio.map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
+              <ul className="about__now" aria-label="Now">
+                {about.now.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <ul className="about__skills">
+            {about.skills.map((g) => (
+              <li key={g.label}>
+                <h3>{g.label}</h3>
+                <ul>
+                  {g.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+
+          <div className="about__facts">
+            <div>
+              <h3>Education</h3>
+              <ul>
+                {about.education.map((e) => (
+                  <li key={e.degree}>
+                    <span>{e.degree}</span>
+                    <span className="about__sub">
+                      {e.place} · {e.period}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Selected honors</h3>
+              <ul>
+                {about.honors.map((h) => (
+                  <li key={h.title}>
+                    <span>{h.title}</span>
+                    <span className="about__sub">{h.place}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section id="contact" className="contact" aria-labelledby="contact-title">
