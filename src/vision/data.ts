@@ -215,8 +215,10 @@ export const PIVOT_INDEX = 2;
 // helping people engage in constructive dialogue. Specifically, I aim to ground
 // AI design in empirical discourse research, examining how group discussions
 // unfold to inform when and how systems support them."
+export const greeting = "Hello World! I’m Kyuwon, museum educator at Seoul Robot & AI Museum in South Korea.";
+
 export const vision =
-  "I aim to design AI-supported learning environments that help people engage in constructive dialogue — grounding AI design in empirical discourse research that examines how group discussions unfold, to inform when and how systems support them.";
+  "I envision AI-supported learning environments that help people engage in constructive dialogue — grounded in empirical research on how group discussions unfold, so that systems know when and how to support them.";
 
 // ---------------------------------------------------------------- works ----
 
@@ -341,18 +343,16 @@ export const otherWork: { title: string; venue: string; href: string }[] = [
 export const identity = {
   name: "Kyuwon Kim",
   photo: "/casual_profile.jpg",
-  line: "Learning sciences & HCI researcher · M.A., Ewha Womans University",
 };
 
 export const about = {
   bio: [
-    "I’m Kyuwon, a researcher who studies how people think together and designs the tools that help them do it. I earned my M.A. in Educational Technology at Ewha Womans University, where I worked in the Interaction Design for Learning Lab with Prof. Hyo-Jeong So. My undergraduate degrees in educational technology and software engineering let me move between studying learners and building for them.",
+    "I did both my undergraduate and master’s at Ewha Womans University, in Educational Technology and Software, working in the Interaction Design for Learning Lab with Prof. Hyo-Jeong So. Now I’m a museum educator at Seoul Robot & AI Museum — looking into how people interact with robots, and with each other.",
     "My work looks at how thinking unfolds—and sometimes breaks down—when groups talk through contested issues. I analyse those conversations closely, then turn what I find into games, LLM agents, and learning environments that keep the dialogue going.",
     "Outside research, I enjoy listening to people’s stories, tinkering with design, and watching Let’s Play videos.",
   ],
   now: [
     "Applying to Ph.D. programs for Fall 2027",
-    "Museum educator, Seoul Robot & AI Museum",
   ],
   skills: [
     {

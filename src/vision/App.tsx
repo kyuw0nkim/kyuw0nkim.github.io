@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { siteData } from "@/data/siteData";
 import {
   about,
+  greeting,
   identity,
   CASE,
   PIVOT_INDEX,
@@ -614,17 +615,12 @@ export default function App() {
       ) : (
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <a href="#about" className="who">
-            <img src={identity.photo} alt="" className="who__photo" width={44} height={44} />
-            <span className="who__text">
-              <span className="who__name">{identity.name}</span>
-              <span className="who__line">{identity.line}</span>
-            </span>
-          </a>
           <div id="hero-title">
             <Headline force={mode === "tracing" || mode === "shaping" ? mode : null} />
           </div>
-          <p className="hero__vision">{vision}</p>
+          <p className="hero__vision">
+            <span className="hero__hello">{greeting}</span> {vision}
+          </p>
           <div className="hero__guide">
             <p className="hero__hint">Find the studies behind my research vision</p>
             <TagIndex active={active} onActivate={onActivate} />
