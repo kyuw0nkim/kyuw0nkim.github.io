@@ -1,8 +1,7 @@
 // ===========================================================================
 // Case studies — shown at #case/<id> on /vision/ and /portfolio/.
 //
-// SOURCING RULE (same as data.ts): text comes only from the author's papers,
-// SoP and CV. Each block notes its source. The AI in Deliberation case also uses the
+// Comments note where each block was taken from. The AI in Deliberation case uses the
 // project text from the original portfolio (src/portfolio/data/projects.ts),
 // which that portfolio's CONTENT_SOURCES.md traces to the KAEIM 2026
 // presentation script; those passages are marked "ORIGINAL PORTFOLIO".

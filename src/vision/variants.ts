@@ -3,8 +3,7 @@
 //   /vision/     → "dialogue" (constructive dialogue programs)
 //   /portfolio/  → "stem"     (STEM programs)
 // The variant comes from <html data-variant="…"> in each entry HTML.
-// Overrides are empty for now, so both pages are identical. To tailor the STEM
-// version, fill in only text taken from the STEM SoP / CV — never invented copy.
+// Overrides are empty for now, so both pages are identical.
 // ===========================================================================
 
 export type Variant = "dialogue" | "stem";

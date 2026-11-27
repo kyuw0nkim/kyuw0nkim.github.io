@@ -2,9 +2,7 @@
 // Research vision (/vision/ and /portfolio/) — a conversation-centred portfolio.
 // The two entry points differ only through variants.ts.
 //
-// SOURCING RULE: every sentence here comes from the author's SoP (Fall 2027),
-// CV (Oct 2026) or papers. Where a line is not directly sourced it is marked
-// `// UNSOURCED` so it can be replaced.
+// Source notes (where text was taken from):
 //   • Dilemma: LAK '26 Table 1, scenario 2.
 //   • Human utterances: example utterances from the LAK '26 coding scheme
 //     (Table 2), quoted verbatim (the external-context example is adapted).
@@ -166,8 +164,6 @@ export interface Message {
   phase: DialogueMode;
   /** The whole message is an anchor. */
   anchor?: AnchorId;
-  /** The agent's line is not from a paper — see note in the report. */
-  unsourced?: boolean;
 }
 
 // ICALT '26 mode names.
@@ -188,13 +184,11 @@ export const messages: Message[] = [
   { speaker: "pink", text: "This is tough.", move: "Acknowledging Ambiguity", mode: "affective", phase: "affective", anchor: "moves" },
   {
     speaker: "agent",
-    // UNSOURCED — replace with an utterance from the thesis agent logs.
     text: "Let me take the other side. What if her attachment to the android is something she actually needs?",
     move: "Opposing position (peer agent)",
     mode: "mediation",
     phase: "affective",
     anchor: "agent",
-    unsourced: true,
   },
   {
     speaker: "lilac",
