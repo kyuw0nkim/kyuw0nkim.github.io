@@ -503,7 +503,7 @@ export default function App() {
     [floating],
   );
 
-  // Once the mouse has left every study anchor (and the card) for 3 s,
+  // Once the mouse has left every study anchor (and the card) for 1 s,
   // clear the focus so the whole conversation is shown undimmed again.
   useEffect(() => {
     if (!active || sheetOpen) return;
@@ -516,7 +516,7 @@ export default function App() {
         window.clearTimeout(timer);
         timer = undefined;
       } else if (timer === undefined) {
-        timer = window.setTimeout(() => setActive(null), 3000);
+        timer = window.setTimeout(() => setActive(null), 1000);
       }
     };
     document.addEventListener("pointerover", onOver);
