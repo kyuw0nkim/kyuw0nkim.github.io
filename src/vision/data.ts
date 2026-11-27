@@ -11,8 +11,8 @@
 //     as the paper reports direct transitions between them are rare.
 // ===========================================================================
 
-export type AnchorId = "games" | "moves" | "modes" | "agent" | "next";
-export type Mode = "tracing" | "shaping" | "next";
+export type AnchorId = "games" | "moves" | "modes" | "agent";
+export type Mode = "tracing" | "shaping";
 
 export interface Evidence {
   id: AnchorId;
@@ -120,27 +120,9 @@ export const evidence: Record<AnchorId, Evidence> = {
       { label: "UIST ’25 peer agent", href: "https://doi.org/10.1145/3746058.3758410" },
     ],
   },
-  next: {
-    id: "next",
-    tag: "Next",
-    mode: "next",
-    venue: "Doctoral research",
-    title: "What computational measures can capture pivotal moments in a group’s deliberation?",
-    // SoP, "Scaffolding" + "Future Directions"
-    finding:
-      "Because the agents triggered interventions via prompt-based heuristics, their timing was disconnected from systematic evidence of how the group’s conversation was actually evolving. I aim to identify and validate linguistic indicators that capture pivotal moments in a discussion, and translate these measures into AI agents that adapt their support to real-time discourse states.",
-    stats: [],
-    details: [
-      {
-        label: "Hypothesis",
-        value: "The emergence of subjective uncertainty makes space for participants to reconsider their assumptions and explore alternative views.",
-      },
-    ],
-    links: [],
-  },
 };
 
-export const anchorOrder: AnchorId[] = ["games", "moves", "modes", "agent", "next"];
+export const anchorOrder: AnchorId[] = ["games", "moves", "modes", "agent"];
 
 // ------------------------------------------------------------ conversation --
 
@@ -207,9 +189,6 @@ export const messages: Message[] = [
   },
   { speaker: "pink", text: "Exactly.", move: "Conversation Maintenance", mode: "mediation", phase: "deliberative" },
 ];
-
-/** The uncertain turn — the pivotal moment the agent notices before speaking. */
-export const PIVOT_INDEX = 2;
 
 // SoP: "My goal as a researcher is to design AI-supported learning environments
 // helping people engage in constructive dialogue. Specifically, I aim to ground
@@ -350,31 +329,5 @@ export const about = {
     "I did both my undergraduate and master’s at Ewha Womans University, in Educational Technology and Software, working in the Interaction Design for Learning Lab with Prof. Hyo-Jeong So. Now I’m a museum educator at Seoul Robot & AI Museum — looking into how people interact with robots, and with each other.",
     "My work looks at how thinking unfolds—and sometimes breaks down—when groups talk through contested issues. I analyse those conversations closely, then turn what I find into games, LLM agents, and learning environments that keep the dialogue going.",
     "Outside research, I enjoy listening to people’s stories, tinkering with design, and watching Let’s Play videos.",
-  ],
-  now: [
-    "Applying to Ph.D. programs for Fall 2027",
-  ],
-  skills: [
-    {
-      label: "Research",
-      items: ["Discourse & learning analytics", "Mixed-effects models, HMMs, ONA", "NLP: Sentence-BERT, BERTopic", "User studies & experiments"],
-    },
-    {
-      label: "Design",
-      items: ["Dialogic & serious game design", "Learning experience design", "Conversational agent design", "Figma"],
-    },
-    {
-      label: "Build",
-      items: ["Python, R, MySQL", "LLM agents with LangChain", "React & TypeScript", "Machine learning"],
-    },
-  ],
-  education: [
-    { degree: "M.A. in Educational Technology", place: "Ewha Womans University", period: "2025–2026" },
-    { degree: "B.A. in Educational Technology & B.E. in Software", place: "Ewha Womans University", period: "2021–2025" },
-  ],
-  honors: [
-    { title: "Best Student Paper Nominee & IEEE TCLT Student Award", place: "ICALT 2026" },
-    { title: "Best Paper Award", place: "KAEIM 2026" },
-    { title: "Best Poster Design Award", place: "ICCE 2024" },
   ],
 };

@@ -7,7 +7,6 @@ import {
   greeting,
   identity,
   CASE,
-  PIVOT_INDEX,
   anchorOrder,
   dilemma,
   evidence,
@@ -44,10 +43,9 @@ function useMediaQuery(query: string) {
 }
 
 // ------------------------------------------------------------- playback ---
-// Each message is one step; the "notice" before the agent speaks is its own step.
-const STEPS = messages.length + 1;
-const noticeStep = PIVOT_INDEX + 2;
-const messageStep = (i: number) => (i <= PIVOT_INDEX ? i + 1 : i + 2);
+// Each message is one step.
+const STEPS = messages.length;
+const messageStep = (i: number) => i + 1;
 
 // Short names for the narrow rail; the full ICALT '26 name is the tooltip.
 const modeShort: Record<DialogueMode, string> = { mediation: "Mediation", affective: "Affective", deliberative: "Deliberative" };
@@ -69,9 +67,9 @@ function usePlayback(reduced: boolean) {
       setTyping(false);
       return;
     }
-    const isNotice = step + 1 === noticeStep;
-    setTyping(!isNotice);
-    const wait = step === 0 ? 700 : isNotice ? 1000 : step + 1 === messageStep(PIVOT_INDEX + 1) ? 1700 : 1100;
+    setTyping(true);
+    // A slightly longer pause before the agent speaks.
+    const wait = step === 0 ? 700 : messages[step].speaker === "agent" ? 1700 : 1100;
     const id = window.setTimeout(() => setStep((s) => s + 1), wait);
     return () => window.clearTimeout(id);
   }, [step, reduced]);
@@ -220,19 +218,6 @@ function Chat({ active, onActivate, reduced }: { active: AnchorId | null; onActi
                   const i = p.from + j;
                   return (
                     <Fragment key={i}>
-                      {i === PIVOT_INDEX + 1 && step >= noticeStep && (
-                        <motion.li
-                          className="notice"
-                          initial={{ opacity: 0, scale: 0.97 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.4, ease: EASE }}
-                        >
-                          <Anchor id="next" active={active} onActivate={onActivate} className="anchor--notice">
-                            <span className="notice__text">A pivotal moment? When and how should the agent intervene?</span>
-                            <Tag id="next" />
-                          </Anchor>
-                        </motion.li>
-                      )}
                       {messageStep(i) <= step && <Bubble m={m} active={active} onActivate={onActivate} />}
                     </Fragment>
                   );
@@ -727,51 +712,6 @@ export default function App() {
               {about.bio.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
               ))}
-              <ul className="about__now" aria-label="Now">
-                {about.now.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <ul className="about__skills">
-            {about.skills.map((g) => (
-              <li key={g.label}>
-                <h3>{g.label}</h3>
-                <ul>
-                  {g.items.map((it) => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-
-          <div className="about__facts">
-            <div>
-              <h3>Education</h3>
-              <ul>
-                {about.education.map((e) => (
-                  <li key={e.degree}>
-                    <span>{e.degree}</span>
-                    <span className="about__sub">
-                      {e.place} · {e.period}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3>Selected honors</h3>
-              <ul>
-                {about.honors.map((h) => (
-                  <li key={h.title}>
-                    <span>{h.title}</span>
-                    <span className="about__sub">{h.place}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>

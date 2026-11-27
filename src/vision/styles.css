@@ -14,8 +14,6 @@
   --shaping: #8db8f2;
   --shaping-soft: #e5eefc;
   --shaping-ink: #20201e;
-  --next-soft: #f1ebe1;
-  --next-ink: #20201e;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Pretendard", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: clamp(16px, 4vw, 48px);
@@ -134,7 +132,6 @@ img { display: block; max-width: 100%; }
   color: var(--tracing-ink);
 }
 .tag[data-mode="shaping"] { background: var(--shaping-soft); color: var(--shaping-ink); }
-.tag[data-mode="next"] { background: var(--next-soft); color: var(--next-ink); }
 .tag--button { padding: 6px 12px; font-size: 13px; transition: box-shadow 0.2s; }
 .tag--button:hover, .tag--button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); }
 
@@ -226,22 +223,6 @@ img { display: block; max-width: 100%; }
 .av__eye { width: 13%; height: 16%; border-radius: 50%; background: #1d1d1f; margin-top: -8%; }
 .av__screen { width: 24%; height: 30%; border-radius: 50%; background: #3e7fd6; }
 
-/* Every row shares one grid: avatar | content | per-turn mode segment. */
-.notice { display: grid; grid-template-columns: 30px minmax(0, 1fr) 4px; gap: 10px; }
-.notice > .anchor { grid-column: 2; }
-.anchor--notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: var(--next-soft);
-  font-size: 13px;
-  color: var(--next-ink);
-}
-
 /* Dialogue modes (ICALT '26) */
 /* Mode colours: per-turn segment beside each bubble, phase rail on the right. */
 .phase, .msg__mode, .modes__head { --m: #c7c7cc; }
@@ -286,14 +267,12 @@ img { display: block; max-width: 100%; }
 .anchor--bubble[data-active] .bubble,
 .anchor--bubble:hover .bubble { box-shadow: 0 0 0 2px var(--ring); }
 .anchor--dilemma[data-active] .dilemma, .anchor--dilemma:hover .dilemma { box-shadow: inset 0 0 0 2px var(--shaping); }
-.anchor--notice[data-active], .anchor--notice:hover { box-shadow: inset 0 0 0 1.5px var(--next-ink); }
 .anchor--modes[data-active], .anchor--modes:hover { background: color-mix(in srgb, var(--tracing-soft) 60%, var(--surface)); }
 .chat:has(.anchor--modes[data-active]) .phase__rail { box-shadow: inset 0 0 0 1.5px var(--m); }
 
 /* While one part is in focus, the rest of the conversation steps back. */
-.msg > *, .notice > *, .anchor--dilemma, .anchor--modes { transition: opacity 0.3s; }
+.msg > *, .anchor--dilemma, .anchor--modes { transition: opacity 0.3s; }
 .chat[data-dim] .msg:not(:has(.anchor[data-active])) > *,
-.chat[data-dim] .notice:not(:has(.anchor[data-active])) > *,
 .chat[data-dim] .anchor--dilemma:not([data-active]),
 .chat[data-dim] .anchor--modes:not([data-active]),
 .chat[data-dim]:not(:has(.anchor--modes[data-active])) .phase__rail { opacity: 0.35; }
@@ -390,21 +369,7 @@ img { display: block; max-width: 100%; }
 .about__photo { width: 100%; max-width: min(220px, 50vw); aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow); }
 .about__bio { display: grid; gap: 14px; max-width: 40em; font-size: 17px; line-height: 1.6; }
 .about__bio > p:last-of-type { color: var(--ink-2); }
-.about__now { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.about__now li { padding: 5px 11px; border-radius: 4px; background: var(--fill); font-size: 13px; font-weight: 500; }
-.about__now li:first-child { background: var(--tracing-soft); }
 
-.about__skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
-@media (max-width: 719px) { .about__skills { grid-template-columns: 1fr; } }
-.about__skills > li { padding: 20px; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
-.about__skills h3, .about__facts h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-3); }
-.about__skills ul { display: grid; gap: 6px; margin-top: 10px; font-size: 14.5px; }
-
-.about__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin-top: 40px; }
-@media (max-width: 719px) { .about__facts { grid-template-columns: 1fr; } }
-.about__facts ul { margin-top: 6px; }
-.about__facts li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.about__sub { font-size: 13px; color: var(--ink-2); }
 
 .contact { padding-bottom: 120px; }
 .contact__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
