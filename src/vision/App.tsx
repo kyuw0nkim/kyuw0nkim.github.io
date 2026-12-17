@@ -6,6 +6,10 @@ import {
   about,
   greeting,
   identity,
+  lenses,
+  museumWorks,
+  now,
+  whatsNext,
   CASE,
   anchorOrder,
   dilemma,
@@ -322,7 +326,7 @@ function TagIndex({ active, onActivate }: { active: AnchorId | null; onActivate:
             onPointerEnter={(e) => e.pointerType === "mouse" && onActivate(id, "hover", find(id))}
             onClick={() => onActivate(id, "press", find(id))}
           >
-            {evidence[id].tag}
+            {evidence[id].label}
           </button>
         </li>
       ))}
@@ -584,6 +588,8 @@ export default function App() {
         </a>
         <nav className="top__nav" aria-label="Primary">
           <a href="#work">Work</a>
+          <a href="#next" className="top__extra">Next</a>
+          <a href="#museum" className="top__extra">Museum</a>
           <a href="#about">About</a>
           <a href="/#/publications" target="_blank" rel="noopener">
             Publications
@@ -606,6 +612,17 @@ export default function App() {
           <p className="hero__vision">
             <span className="hero__hello">{greeting}</span> {vision}
           </p>
+          <p className="hero__now">{now}</p>
+          <ul className="lenses" aria-label="Two halves of my work">
+            {lenses.map((l) => (
+              <li key={l.mode}>
+                <span className="tag" data-mode={l.mode}>
+                  {l.word}
+                </span>{" "}
+                {l.text}
+              </li>
+            ))}
+          </ul>
           <div className="hero__guide">
             <p className="hero__hint">Find the studies behind my research vision</p>
             <TagIndex active={active} onActivate={onActivate} />
@@ -649,6 +666,7 @@ export default function App() {
                       {w.role}
                     </span>
                     <span className="wcard__line">{w.line}</span>
+                    <span className="wcard__next">{w.next}</span>
                     <span className="link">
                       Case study <span aria-hidden="true">›</span>
                     </span>
@@ -697,6 +715,48 @@ export default function App() {
                   <span>{o.title}</span>
                   <span className="other__venue">{o.venue}</span>
                 </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="next" className="next" aria-labelledby="next-title">
+          <h2 id="next-title" className="sec-title">
+            What’s next
+          </h2>
+          <p className="next__q">{whatsNext.question}</p>
+          <div className="next__body">
+            {whatsNext.body.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+        </section>
+
+        <section id="museum" className="work museum" aria-labelledby="museum-title">
+          <h2 id="museum-title" className="sec-title">
+            At the museum
+          </h2>
+          <p className="museum__intro">{now} I design and build the learning experiences visitors use in the galleries.</p>
+          <ul className="work__grid">
+            {museumWorks.map((m) => (
+              <li key={m.href}>
+                <article className="wcard">
+                  <a href={m.href} className="wcard__main" target="_blank" rel="noreferrer">
+                    <span className="wcard__img">
+                      <img src={m.image} alt={m.alt} loading="lazy" />
+                    </span>
+                    <span className="wcard__title">{m.title}</span>
+                    <span className="wcard__venue">{m.meta}</span>
+                    <span className="wcard__role">
+                      <span className="wcard__role-label">My role</span>
+                      {m.role}
+                    </span>
+                    <span className="wcard__line">{m.line}</span>
+                    <span className="link">
+                      Try it <span aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
               </li>
             ))}
           </ul>
