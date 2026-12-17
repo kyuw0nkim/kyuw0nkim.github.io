@@ -210,7 +210,7 @@ export const now = "Currently a museum educator at Seoul Robot & AI Museum in So
 
 /** What the two headline words mean. */
 export const lenses: { mode: Mode; word: string; text: string }[] = [
-  { mode: "tracing", word: "Tracing", text: "analysing how group discussions actually unfold" },
+  { mode: "tracing", word: "Tracing", text: "analyzing how group discussions actually unfold" },
   { mode: "shaping", word: "Shaping", text: "designing games and AI agents that support them" },
 ];
 
@@ -352,6 +352,41 @@ export const whatsNext = {
     "One hypothesis I have is that the emergence of subjective uncertainty makes space for participants to reconsider their assumptions and explore alternative views.",
   ],
 };
+
+// --------------------------------------------------------------- museum ----
+
+export interface MuseumWork {
+  title: string;
+  /** Format and place, shown under the title. */
+  meta: string;
+  role: string;
+  line: string;
+  image: string;
+  alt: string;
+  href: string;
+}
+
+// Text from the live apps (screenshots taken Dec 2026). Roles need confirming.
+export const museumWorks: MuseumWork[] = [
+  {
+    title: "Imagination on the Road (도로 위의 상상)",
+    meta: "AR tablet web app · Seoul Robot & AI Museum",
+    role: "Designed and built the app",
+    line: "Children color a paper car, scan it with a tablet, and watch their own 3D car drive itself along the road in front of them in AR.",
+    image: "/museum/mobility-ar.jpg",
+    alt: "Start screen of Imagination on the Road: scan your drawing, check your car, drive it on the road.",
+    href: "https://mobility-ar.vercel.app/",
+  },
+  {
+    title: "Autonomous Mobility Tour",
+    meta: "Self-guided tour web app · Seoul Robot & AI Museum",
+    role: "Designed and built the app",
+    line: "A bilingual self-guided tour: visitors tap an exhibit on a photo of the room, then go to the real thing, where short steps with prompts and hints guide them to look closer. A quiz closes the tour.",
+    image: "/museum/mobility-tour.jpg",
+    alt: "Photo map of the autonomous mobility room with tappable exhibit hotspots.",
+    href: "https://raim-mobility-tour.vercel.app/",
+  },
+];
 
 // ---------------------------------------------------------------- about ----
 

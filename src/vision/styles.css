@@ -329,6 +329,9 @@ img { display: block; max-width: 100%; }
 .next__q { margin-top: 28px; max-width: 30em; font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
 .next__body { display: grid; gap: 12px; margin-top: 18px; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 
+.museum__intro { margin-top: 14px; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.museum .wcard__img img { object-fit: cover; }
+
 .work, .next, .about, .contact { max-width: 1120px; margin: 0 auto; padding: 72px var(--gutter); }
 .sec-title { font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
 
