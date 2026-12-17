@@ -588,8 +588,8 @@ export default function App() {
         </a>
         <nav className="top__nav" aria-label="Primary">
           <a href="#work">Work</a>
-          <a href="#next">Next</a>
-          <a href="#museum">Museum</a>
+          <a href="#next" className="top__extra">Next</a>
+          <a href="#museum" className="top__extra">Museum</a>
           <a href="#about">About</a>
           <a href="/#/publications" target="_blank" rel="noopener">
             Publications
