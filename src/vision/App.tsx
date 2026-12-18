@@ -6,10 +6,9 @@ import {
   about,
   greeting,
   identity,
-  lenses,
+  museumIntro,
   museumWorks,
   now,
-  whatsNext,
   CASE,
   anchorOrder,
   dilemma,
@@ -334,6 +333,23 @@ function TagIndex({ active, onActivate }: { active: AnchorId | null; onActivate:
   );
 }
 
+/** Vision sentence; *trace* / *shape* get the headline's highlight colours. */
+function VisionText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\*([^*]+)\*/).map((part, i) =>
+        i % 2 ? (
+          <mark key={i} className="hl-word" data-mode={/^trac/i.test(part) ? "tracing" : "shaping"}>
+            {part}
+          </mark>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
 // ------------------------------------------------------------- headline ---
 
 function Headline({ force }: { force: "tracing" | "shaping" | null }) {
@@ -588,7 +604,6 @@ export default function App() {
         </a>
         <nav className="top__nav" aria-label="Primary">
           <a href="#work">Work</a>
-          <a href="#next" className="top__extra">Next</a>
           <a href="#museum" className="top__extra">Museum</a>
           <a href="#about">About</a>
           <a href="/#/publications" target="_blank" rel="noopener">
@@ -610,19 +625,8 @@ export default function App() {
             <Headline force={mode === "tracing" || mode === "shaping" ? mode : null} />
           </div>
           <p className="hero__vision">
-            <span className="hero__hello">{greeting}</span> {vision}
+            <span className="hero__hello">{greeting}</span> <VisionText text={vision} /> {now}
           </p>
-          <p className="hero__now">{now}</p>
-          <ul className="lenses" aria-label="Two halves of my work">
-            {lenses.map((l) => (
-              <li key={l.mode}>
-                <span className="tag" data-mode={l.mode}>
-                  {l.word}
-                </span>{" "}
-                {l.text}
-              </li>
-            ))}
-          </ul>
           <div className="hero__guide">
             <p className="hero__hint">Find the studies behind my research vision</p>
             <TagIndex active={active} onActivate={onActivate} />
@@ -660,16 +664,7 @@ export default function App() {
                       <img src={w.image} alt={w.alt} loading="lazy" />
                     </span>
                     <span className="wcard__title">{w.title}</span>
-                    <span className="wcard__venue">{w.venue}</span>
-                    <span className="wcard__role">
-                      <span className="wcard__role-label">My role</span>
-                      {w.role}
-                    </span>
                     <span className="wcard__line">{w.line}</span>
-                    <span className="wcard__next">{w.next}</span>
-                    <span className="link">
-                      Case study <span aria-hidden="true">›</span>
-                    </span>
                   </a>
                   <div className="wcard__pubs">
                     <h3>Related Publications</h3>
@@ -720,23 +715,11 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="next" className="next" aria-labelledby="next-title">
-          <h2 id="next-title" className="sec-title">
-            What’s next
-          </h2>
-          <p className="next__q">{whatsNext.question}</p>
-          <div className="next__body">
-            {whatsNext.body.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-          </div>
-        </section>
-
         <section id="museum" className="work museum" aria-labelledby="museum-title">
           <h2 id="museum-title" className="sec-title">
             At the museum
           </h2>
-          <p className="museum__intro">{now} I design and build the learning experiences visitors use in the galleries.</p>
+          <p className="museum__intro">{museumIntro}</p>
           <ul className="work__grid">
             {museumWorks.map((m) => (
               <li key={m.href}>
@@ -747,10 +730,6 @@ export default function App() {
                     </span>
                     <span className="wcard__title">{m.title}</span>
                     <span className="wcard__venue">{m.meta}</span>
-                    <span className="wcard__role">
-                      <span className="wcard__role-label">My role</span>
-                      {m.role}
-                    </span>
                     <span className="wcard__line">{m.line}</span>
                     <span className="link">
                       Try it <span aria-hidden="true">↗</span>
