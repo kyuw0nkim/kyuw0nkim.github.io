@@ -280,21 +280,6 @@ function EvidenceCard({ id }: { id: AnchorId }) {
       <p className="ev__venue">{e.venue}</p>
       <h3 className="ev__title">{e.title}</h3>
       <p className="ev__finding">{e.finding}</p>
-      {e.stats.length > 0 && (
-        <ul className="ev__stats">
-          {e.stats.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-      )}
-      <dl className="ev__details">
-        {e.details.map((d) => (
-          <div key={d.label}>
-            <dt>{d.label}</dt>
-            <dd>{d.value}</dd>
-          </div>
-        ))}
-      </dl>
       {e.links.length > 0 && (
         <p className="ev__links">
           {e.links.map((l) => {
