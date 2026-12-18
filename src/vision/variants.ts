@@ -1,7 +1,7 @@
 // ===========================================================================
 // One page, two entry points:
 //   /vision/     → "dialogue" (constructive dialogue programs)
-//   /portfolio/  → "stem"     (STEM programs)
+//   /portfolio/  → now redirects to /vision/ (portfolio/index.html), so "stem" is unused
 // The variant comes from <html data-variant="…"> in each entry HTML.
 // Overrides are empty for now, so both pages are identical.
 // ===========================================================================
