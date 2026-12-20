@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteData } from "@/data/siteData";
 import {
-  about,
   greeting,
-  identity,
   museumIntro,
   museumWorks,
   now,
@@ -318,19 +316,22 @@ function TagIndex({ active, onActivate }: { active: AnchorId | null; onActivate:
   );
 }
 
-/** Vision sentence; *trace* / *shape* get the headline's highlight colours. */
+/** Vision sentence; *trace* / *shape* get the headline's highlight colours, **word** is bold. */
 function VisionText({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\*([^*]+)\*/).map((part, i) =>
-        i % 2 ? (
-          <mark key={i} className="hl-word" data-mode={/^trac/i.test(part) ? "tracing" : "shaping"}>
-            {part}
-          </mark>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
+      {text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
+        if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (part.startsWith("*")) {
+          const word = part.slice(1, -1);
+          return (
+            <mark key={i} className="hl-word" data-mode={/^trac/i.test(word) ? "tracing" : "shaping"}>
+              {word}
+            </mark>
+          );
+        }
+        return <Fragment key={i}>{part}</Fragment>;
+      })}
     </>
   );
 }
@@ -590,7 +591,6 @@ export default function App() {
         <nav className="top__nav" aria-label="Primary">
           <a href="#work">Work</a>
           <a href="#museum" className="top__extra">Museum</a>
-          <a href="#about">About</a>
           <a href="/#/publications" target="_blank" rel="noopener">
             Publications
           </a>
@@ -724,20 +724,6 @@ export default function App() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section id="about" className="about" aria-labelledby="about-title">
-          <h2 id="about-title" className="sec-title">
-            About
-          </h2>
-          <div className="about__intro">
-            <img src={identity.photo} alt="Portrait of Kyuwon Kim" className="about__photo" loading="lazy" />
-            <div className="about__bio">
-              {about.bio.map((p) => (
-                <p key={p.slice(0, 40)}>{p}</p>
-              ))}
-            </div>
-          </div>
         </section>
 
         <section id="contact" className="contact" aria-labelledby="contact-title">

@@ -200,14 +200,14 @@ export const messages: Message[] = [
 // helping people engage in constructive dialogue. Specifically, I aim to ground
 // AI design in empirical discourse research, examining how group discussions
 // unfold to inform when and how systems support them."
-export const greeting = "Hi, I’m Kyuwon Kim.";
+export const greeting = "Hello World! My name is Kyuwon Kim.";
 
-/** *trace* and *shape* render as the headline's two highlight words. */
+/** *trace* and *shape* render as the headline's two highlight words; **word** renders bold. */
 export const vision =
-  "I *trace* how group discussions unfold in open-ended, complex contexts, and *shape* them through AI-supported learning environments.";
+  "I *trace* how group discussions unfold in open-ended, complex contexts and *shape* them through AI-supported learning environments. I envision a future where learning environments and technologies empower learners to **navigate complex challenges together** through dialogue.";
 
 // About bio + news (siteData n10).
-export const now = "Currently a museum educator at Seoul Robot & AI Museum in South Korea.";
+export const now = "These days, you can find me working as a museum educator at the Seoul Robot & AI Museum in South Korea.";
 
 // ---------------------------------------------------------------- works ----
 
