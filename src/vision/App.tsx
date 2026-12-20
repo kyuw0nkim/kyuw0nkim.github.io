@@ -318,19 +318,22 @@ function TagIndex({ active, onActivate }: { active: AnchorId | null; onActivate:
   );
 }
 
-/** Vision sentence; *trace* / *shape* get the headline's highlight colours. */
+/** Vision sentence; *trace* / *shape* get the headline's highlight colours, **word** is bold. */
 function VisionText({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\*([^*]+)\*/).map((part, i) =>
-        i % 2 ? (
-          <mark key={i} className="hl-word" data-mode={/^trac/i.test(part) ? "tracing" : "shaping"}>
-            {part}
-          </mark>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
+      {text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
+        if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (part.startsWith("*")) {
+          const word = part.slice(1, -1);
+          return (
+            <mark key={i} className="hl-word" data-mode={/^trac/i.test(word) ? "tracing" : "shaping"}>
+              {word}
+            </mark>
+          );
+        }
+        return <Fragment key={i}>{part}</Fragment>;
+      })}
     </>
   );
 }
