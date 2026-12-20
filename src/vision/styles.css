@@ -115,8 +115,8 @@ img { display: block; max-width: 100%; }
 }
 
 .hero__hello { color: var(--ink); font-weight: 500; }
-.hero__vision strong { color: var(--ink); font-weight: 600; }
-.hl-word { padding: 0 0.2em; border-radius: 4px; background: var(--tracing-soft); color: var(--ink); font-weight: 600; }
+.hero__vision strong { color: var(--ink); font-weight: 500; }
+.hl-word { padding: 0 0.2em; border-radius: 4px; background: var(--tracing-soft); color: var(--ink); font-weight: 500; }
 .hl-word[data-mode="shaping"] { background: var(--shaping-soft); }
 
 .hero__guide { margin-top: 32px; }
