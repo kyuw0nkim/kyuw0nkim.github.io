@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteData } from "@/data/siteData";
@@ -44,22 +44,23 @@ function useMediaQuery(query: string) {
 }
 
 // ------------------------------------------------------------- playback ---
-// Each message is one step.
-const STEPS = messages.length;
+// Each message is one step. Phones get a shorter conversation.
+const phoneMessages = messages.filter((m) => !m.hideOnPhone);
 const messageStep = (i: number) => i + 1;
 
 // Short names for the narrow rail; the full ICALT '26 name is the tooltip.
 const modeShort: Record<DialogueMode, string> = { mediation: "Mediation", affective: "Affective", deliberative: "Deliberative" };
 
 // Consecutive messages sharing a phase form one block on the vertical mode rail.
-const phases = messages.reduce<{ mode: DialogueMode; from: number; to: number }[]>((acc, m, i) => {
+const phasesOf = (list: Message[]) => list.reduce<{ mode: DialogueMode; from: number; to: number }[]>((acc, m, i) => {
   const last = acc[acc.length - 1];
   if (last && last.mode === m.phase) last.to = i;
   else acc.push({ mode: m.phase, from: i, to: i });
   return acc;
 }, []);
 
-function usePlayback(reduced: boolean, started: boolean) {
+function usePlayback(list: Message[], reduced: boolean, started: boolean) {
+  const STEPS = list.length;
   const [step, setStep] = useState(reduced ? STEPS : 0);
   const [typing, setTyping] = useState(false);
 
@@ -71,10 +72,13 @@ function usePlayback(reduced: boolean, started: boolean) {
     }
     setTyping(true);
     // A slightly longer pause before the agent speaks.
-    const wait = step === 0 ? 700 : messages[step].speaker === "agent" ? 1700 : 1100;
+    const wait = step === 0 ? 700 : list[step].speaker === "agent" ? 1700 : 1100;
     const id = window.setTimeout(() => setStep((s) => s + 1), wait);
     return () => window.clearTimeout(id);
-  }, [step, reduced, started]);
+  }, [step, reduced, started, STEPS, list]);
+
+  // Switching between the full and the phone conversation restarts it cleanly.
+  useEffect(() => setStep((s) => Math.min(s, STEPS)), [STEPS]);
 
   return { step, typing, done: step >= STEPS, replay: () => setStep(0), skip: () => setStep(STEPS) };
 }
@@ -178,7 +182,9 @@ function Bubble({ m, active, onActivate }: { m: Message; active: AnchorId | null
   );
 }
 
-function Chat({ active, onActivate, reduced }: { active: AnchorId | null; onActivate: Activate; reduced: boolean }) {
+function Chat({ active, onActivate, reduced, phone }: { active: AnchorId | null; onActivate: Activate; reduced: boolean; phone: boolean }) {
+  const list = phone ? phoneMessages : messages;
+  const phases = useMemo(() => phasesOf(list), [list]);
   // Start the conversation once it is on screen (on phones it sits below the intro).
   const chatRef = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
@@ -190,9 +196,9 @@ function Chat({ active, onActivate, reduced }: { active: AnchorId | null; onActi
     io.observe(el);
     return () => io.disconnect();
   }, [started]);
-  const { step, typing, done, replay, skip } = usePlayback(reduced, started);
-  const nextIdx = !done && typing ? messages.findIndex((_, i) => messageStep(i) === step + 1) : -1;
-  const nextSpeaker = nextIdx >= 0 ? messages[nextIdx].speaker : null;
+  const { step, typing, done, replay, skip } = usePlayback(list, reduced, started);
+  const nextIdx = !done && typing ? list.findIndex((_, i) => messageStep(i) === step + 1) : -1;
+  const nextSpeaker = nextIdx >= 0 ? list[nextIdx].speaker : null;
 
   return (
     <div className="chat" ref={chatRef} data-dim={active ? true : undefined}>
@@ -227,7 +233,7 @@ function Chat({ active, onActivate, reduced }: { active: AnchorId | null; onActi
           return (
             <li key={p.from} className="phase" data-mode={p.mode}>
               <ol className="phase__msgs">
-                {messages.slice(p.from, p.to + 1).map((m, j) => {
+                {list.slice(p.from, p.to + 1).map((m, j) => {
                   const i = p.from + j;
                   return (
                     <Fragment key={i}>
@@ -653,7 +659,7 @@ export default function App() {
           </div>
 
           <div className="stage" ref={stageRef}>
-            <Chat active={active} onActivate={onActivate} reduced={reduced} />
+            <Chat active={active} onActivate={onActivate} reduced={reduced} phone={phone} />
             {floating && (
               <motion.aside
                 ref={floatRef}
