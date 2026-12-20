@@ -59,11 +59,12 @@ const phases = messages.reduce<{ mode: DialogueMode; from: number; to: number }[
   return acc;
 }, []);
 
-function usePlayback(reduced: boolean) {
+function usePlayback(reduced: boolean, started: boolean) {
   const [step, setStep] = useState(reduced ? STEPS : 0);
   const [typing, setTyping] = useState(false);
 
   useEffect(() => {
+    if (!started) return;
     if (reduced || step >= STEPS) {
       setTyping(false);
       return;
@@ -73,7 +74,7 @@ function usePlayback(reduced: boolean) {
     const wait = step === 0 ? 700 : messages[step].speaker === "agent" ? 1700 : 1100;
     const id = window.setTimeout(() => setStep((s) => s + 1), wait);
     return () => window.clearTimeout(id);
-  }, [step, reduced]);
+  }, [step, reduced, started]);
 
   return { step, typing, done: step >= STEPS, replay: () => setStep(0), skip: () => setStep(STEPS) };
 }
@@ -150,8 +151,8 @@ function Bubble({ m, active, onActivate }: { m: Message; active: AnchorId | null
         <span className="sr-only">{speakerName[m.speaker]}: </span>
         {m.text}
       </p>
-      <p className="bubble__move">
-        {m.move}
+      <p className="bubble__move" data-tagged={m.anchor ? true : undefined}>
+        <span className="bubble__type">{m.move}</span>
         {m.anchor && <Tag id={m.anchor} />}
       </p>
     </div>
@@ -178,12 +179,23 @@ function Bubble({ m, active, onActivate }: { m: Message; active: AnchorId | null
 }
 
 function Chat({ active, onActivate, reduced }: { active: AnchorId | null; onActivate: Activate; reduced: boolean }) {
-  const { step, typing, done, replay, skip } = usePlayback(reduced);
+  // Start the conversation once it is on screen (on phones it sits below the intro).
+  const chatRef = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    const el = chatRef.current;
+    if (!el || started) return;
+    if (!("IntersectionObserver" in window)) return setStarted(true);
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setStarted(true), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [started]);
+  const { step, typing, done, replay, skip } = usePlayback(reduced, started);
   const nextIdx = !done && typing ? messages.findIndex((_, i) => messageStep(i) === step + 1) : -1;
   const nextSpeaker = nextIdx >= 0 ? messages[nextIdx].speaker : null;
 
   return (
-    <div className="chat" data-dim={active ? true : undefined}>
+    <div className="chat" ref={chatRef} data-dim={active ? true : undefined}>
       <div className="chat__bar">
         <div className="chat__people" aria-hidden="true">
           {(["green", "pink", "lilac", "agent"] as Speaker[]).map((s) => (
@@ -191,7 +203,7 @@ function Chat({ active, onActivate, reduced }: { active: AnchorId | null; onActi
           ))}
         </div>
         <p className="chat__meta">3 participants and an AI agent</p>
-        <button type="button" className="chat__ctl" onClick={done ? replay : skip}>
+        <button type="button" className="chat__ctl" onClick={done ? replay : () => (setStarted(true), skip())}>
           {done ? "Replay" : "Skip"}
         </button>
       </div>
@@ -487,11 +499,32 @@ function CaseView({ study }: { study: CaseStudy }) {
   );
 }
 
+/** Related publications: always open on wider screens, a tap-to-open list on phones. */
+function PubsBox({ phone, count, children }: { phone: boolean; count: number; children: ReactNode }) {
+  if (phone)
+    return (
+      <details className="wcard__pubs">
+        <summary>
+          <h3>Related Publications ({count})</h3>
+        </summary>
+        {children}
+      </details>
+    );
+  return (
+    <div className="wcard__pubs">
+      <h3>Related Publications</h3>
+      {children}
+    </div>
+  );
+}
+
 // ------------------------------------------------------------------ app ---
 
 export default function App() {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const floating = useMediaQuery("(min-width: 1200px)");
+  const touch = useMediaQuery("(hover: none)");
+  const phone = useMediaQuery("(max-width: 599px)");
   const [active, setActive] = useState<AnchorId | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -613,7 +646,9 @@ export default function App() {
             <span className="hero__hello">{greeting}</span> <VisionText text={vision} /> {now}
           </p>
           <div className="hero__guide">
-            <p className="hero__hint">Find the studies behind my research vision</p>
+            <p className="hero__hint">
+              {touch ? "Tap a tag or a message to see the study behind it" : "Find the studies behind my research vision"}
+            </p>
             <TagIndex active={active} onActivate={onActivate} />
           </div>
 
@@ -651,8 +686,7 @@ export default function App() {
                     <span className="wcard__title">{w.title}</span>
                     <span className="wcard__line">{w.line}</span>
                   </a>
-                  <div className="wcard__pubs">
-                    <h3>Related Publications</h3>
+                  <PubsBox phone={phone && w.pubs.length > 0} count={w.pubs.length}>
                     {w.pubs.length ? (
                       <ul>
                         {w.pubs.map((p) => {
@@ -681,7 +715,7 @@ export default function App() {
                     ) : (
                       <p className="wcard__soon">Stay tuned!</p>
                     )}
-                  </div>
+                  </PubsBox>
                 </article>
               </li>
             ))}
