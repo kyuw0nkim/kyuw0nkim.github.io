@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteData } from "@/data/siteData";
 import {
-  about,
   greeting,
-  identity,
   museumIntro,
   museumWorks,
   now,
@@ -593,7 +591,6 @@ export default function App() {
         <nav className="top__nav" aria-label="Primary">
           <a href="#work">Work</a>
           <a href="#museum" className="top__extra">Museum</a>
-          <a href="#about">About</a>
           <a href="/#/publications" target="_blank" rel="noopener">
             Publications
           </a>
@@ -727,20 +724,6 @@ export default function App() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section id="about" className="about" aria-labelledby="about-title">
-          <h2 id="about-title" className="sec-title">
-            About
-          </h2>
-          <div className="about__intro">
-            <img src={identity.photo} alt="Portrait of Kyuwon Kim" className="about__photo" loading="lazy" />
-            <div className="about__bio">
-              {about.bio.map((p) => (
-                <p key={p.slice(0, 40)}>{p}</p>
-              ))}
-            </div>
-          </div>
         </section>
 
         <section id="contact" className="contact" aria-labelledby="contact-title">
