@@ -152,6 +152,8 @@ export interface Message {
   phase: DialogueMode;
   /** The whole message is an anchor. */
   anchor?: AnchorId;
+  /** Left out of the shorter conversation shown on phones. */
+  hideOnPhone?: boolean;
 }
 
 // ICALT '26 mode names.
@@ -168,7 +170,7 @@ export const dilemma =
 // Utterances: LAK '26 Table 2 examples (verbatim, translated by the authors).
 export const messages: Message[] = [
   { speaker: "green", text: "I absolutely think restrictions are needed.", move: "Position Declaration", mode: "mediation", phase: "mediation" },
-  { speaker: "lilac", text: "Let’s collect our opinions.", move: "Facilitating Agreement", mode: "mediation", phase: "mediation" },
+  { speaker: "lilac", text: "Let’s collect our opinions.", move: "Facilitating Agreement", mode: "mediation", phase: "mediation", hideOnPhone: true },
   { speaker: "pink", text: "This is tough.", move: "Acknowledging Ambiguity", mode: "affective", phase: "affective", anchor: "moves" },
   {
     speaker: "agent",
@@ -184,6 +186,7 @@ export const messages: Message[] = [
     move: "Emotive/Experiential Argument",
     mode: "affective",
     phase: "affective",
+    hideOnPhone: true,
   },
   {
     speaker: "green",
@@ -193,7 +196,7 @@ export const messages: Message[] = [
     mode: "deliberative",
     phase: "deliberative",
   },
-  { speaker: "pink", text: "Exactly.", move: "Conversation Maintenance", mode: "mediation", phase: "deliberative" },
+  { speaker: "pink", text: "Exactly.", move: "Conversation Maintenance", mode: "mediation", phase: "deliberative", hideOnPhone: true },
 ];
 
 // SoP: "My goal as a researcher is to design AI-supported learning environments
