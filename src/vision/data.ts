@@ -345,7 +345,7 @@ export const museumWorks: MuseumWork[] = [
     meta: "AR tablet web app · Seoul Robot & AI Museum",
     line: "Children color a paper car, scan it with a tablet, and watch their own 3D car drive itself along the road in front of them in AR.",
     image: "/museum/mobility-ar.jpg",
-    alt: "Start screen of Imagination on the Road: scan your drawing, check your car, drive it on the road.",
+    alt: "Children’s hand-colored cars, each with a handwritten name tag, driving as 3D models past the dome-shaped museum.",
     href: "https://mobility-ar.vercel.app/",
   },
   {
