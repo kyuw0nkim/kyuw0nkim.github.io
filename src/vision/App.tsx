@@ -13,7 +13,6 @@ import {
   evidence,
   messages,
   modeLabel,
-  otherWork,
   speakerName,
   vision as baseVision,
   works as baseWorks,
@@ -786,17 +785,11 @@ export default function App() {
             ))}
           </ul>
 
-          <h3 className="other__title">More publications</h3>
-          <ul className="other">
-            {otherWork.map((o) => (
-              <li key={o.href}>
-                <a href={o.href} className="other__item" target="_blank" rel="noreferrer">
-                  <span>{o.title}</span>
-                  <span className="other__venue">{o.venue}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="other">
+            <a href="/#/publications" className="btn" target="_blank" rel="noopener">
+              More publications <span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          </p>
         </section>
 
         <section id="museum" className="work museum" aria-labelledby="museum-title">

@@ -255,11 +255,6 @@ export const works: Work[] = [
         venue: "ICLS 2025",
         href: "https://doi.org/10.22318/icls2025.945127",
       },
-      {
-        title: "AI 윤리교육을 위한 대화형 게임 설계: 집단 의사결정을 통한 윤리 담화 지원",
-        venue: "Journal of Educational Information and Media Research, 2025",
-        href: "http://dx.doi.org/10.15833/KAFEIAM.31.5.2033",
-      },
     ],
   },
   {
@@ -315,24 +310,6 @@ export const works: Work[] = [
         award: "Best Student Paper Nominee",
       },
     ],
-  },];
-
-// CV titles; links go to the papers.
-export const otherWork: { title: string; venue: string; href: string }[] = [
-  {
-    title: "How Learners Engage with an LLM-Based Pedagogical Conversational Agent During Music Form Analysis",
-    venue: "CHI ’26 EA",
-    href: "https://doi.org/10.1145/3772363.3798900",
-  },
-  {
-    title: "Bridging Literacy with AI: AI-Integrated Digital Textbook for Deaf and Hard-of-Hearing Students",
-    venue: "IDC ’25 EA",
-    href: "https://doi.org/10.1145/3713043.3731489",
-  },
-  {
-    title: "What Do University Students Say About ChatGPT? A Topic Modeling of Perception on GenAI in Academic Writing",
-    venue: "ICCE ’24, Best Poster",
-    href: "https://doi.org/10.58459/icce.2024.5029",
   },
 ];
 
