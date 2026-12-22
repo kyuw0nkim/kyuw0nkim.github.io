@@ -436,50 +436,52 @@ function CaseView({ study }: { study: CaseStudy }) {
         <span aria-hidden="true">‹</span> All projects
       </a>
       <h1 className="case__title">{study.title}</h1>
-      <ul className="case__papers">
-        {study.papers.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
-      <dl className="case__meta">
-        {study.meta.map((m) => (
-          <div key={m.label}>
-            <dt>{m.label}</dt>
-            <dd>{m.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="case__short" aria-labelledby="case-short">
+        <h2 id="case-short">In short</h2>
+        <p>{study.short}</p>
+      </section>
 
-      <Figure f={study.figure} />
+      <section className="case__section">
+        <h2>How we studied it</h2>
+        <dl className="case__method">
+          {study.method.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {study.methodFigure && <Figure f={study.methodFigure} />}
+      </section>
 
-      {study.sections.map((s) => (
-        <section key={s.title} className="case__section">
-          <h2>{s.title}</h2>
-          <div className="case__body">
-            {s.body?.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-            {s.steps && (
-              <ol className="case__steps">
-                {s.steps.map((st) => (
-                  <li key={st.title}>
-                    <h3>{st.title}</h3>
-                    <p>{st.text}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {s.points && (
-              <ul className="case__points">
-                {s.points.map((p) => (
-                  <li key={p.slice(0, 40)}>{p}</li>
-                ))}
-              </ul>
-            )}
-            {s.figure && <Figure f={s.figure} />}
-          </div>
-        </section>
-      ))}
+      <section className="case__section">
+        <h2>Key findings</h2>
+        <ol className="case__findings">
+          {study.findings.map((f) => (
+            <li key={f.title}>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+              {f.figure && <Figure f={f.figure} />}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="case__about" aria-label="About this project">
+        <ul className="case__papers">
+          {study.papers.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <dl className="case__meta">
+          {study.meta.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       {study.links.length > 0 && (
         <p className="case__links">
