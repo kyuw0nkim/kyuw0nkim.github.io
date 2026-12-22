@@ -148,13 +148,6 @@ export const cases: CaseStudy[] = [
           "The five-category scheme may have obscured finer-grained conversational functions, and few sessions showed affective-to-deliberative transitions, so transition effects may have been underpowered.",
         ],
       },
-      {
-        title: "What it led to",
-        body: [
-          // SoP, Future Directions
-          "Building on these findings, my doctoral research will examine how groups move toward deeper engagement across differences. One hypothesis I have is that the emergence of subjective uncertainty makes space for participants to reconsider their assumptions and explore alternative views.",
-        ],
-      },
     ],
     links: [
       { label: "LAK paper (ACM DL)", href: "https://doi.org/10.1145/3785022.3785111" },
@@ -284,13 +277,6 @@ export const cases: CaseStudy[] = [
           "Need for an external knowledge base: some responses lacked sufficient supporting grounds.",
         ],
       },
-      {
-        title: "What it led to",
-        body: [
-          // SoP
-          "Because the agents triggered interventions autonomously via prompt-based heuristics, their timing was disconnected from systematic evidence of how the group’s conversation was actually evolving. This shaped my next research question: what computational measures can capture pivotal moments in a group’s deliberation to guide when and how AI should intervene?",
-        ],
-      },
     ],
     links: [{ label: "UIST paper (ACM DL)", href: "https://doi.org/10.1145/3746058.3758410" }],
   },
@@ -343,13 +329,6 @@ export const cases: CaseStudy[] = [
           alt: "Overview of FLIP, a tabletop role-play game for AI ethics education.",
           caption: "FLIP: Tabletop role-play game for AI ethics education (ICLS 2025).",
         },
-      },
-      {
-        title: "What it led to",
-        body: [
-          // SoP
-          "These environments showed that intentionally structured spaces can bring diverse viewpoints into dialogue. Yet many groups reached premature agreement without examining underlying value tensions. Creating space for dialogue was only a starting point; I wanted to understand how in-conversation support could help learners engage more deeply with one another.",
-        ],
       },
     ],
     links: [
