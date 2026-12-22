@@ -757,7 +757,7 @@ export default function App() {
                     <span className="wcard__venue">{m.meta}</span>
                     <span className="wcard__line">{m.line}</span>
                     <span className="link">
-                      Try it <span aria-hidden="true">↗</span>
+                      Demo <span aria-hidden="true">↗</span>
                     </span>
                   </a>
                 </article>

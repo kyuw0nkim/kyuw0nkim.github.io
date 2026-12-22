@@ -341,12 +341,12 @@ export interface MuseumWork {
 // Text from the live apps (screenshots taken Dec 2026).
 export const museumWorks: MuseumWork[] = [
   {
-    title: "Imagination on the Road (도로 위의 상상)",
+    title: "Imagination on the Road",
     meta: "AR tablet web app · Seoul Robot & AI Museum",
     line: "Children color a paper car, scan it with a tablet, and watch their own 3D car drive itself along the road in front of them in AR.",
     image: "/museum/mobility-ar.jpg",
     alt: "Children’s hand-colored cars, each with a handwritten name tag, driving as 3D models past the dome-shaped museum.",
-    href: "https://mobility-ar.vercel.app/",
+    href: "https://mobility-ar.vercel.app/show.html",
   },
   {
     title: "Autonomous Mobility Tour",
