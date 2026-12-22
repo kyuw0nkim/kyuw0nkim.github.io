@@ -408,12 +408,12 @@ img { display: block; max-width: 100%; }
 .case__short p { margin-top: 6px; font-size: clamp(18px, 2vw, 21px); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; }
 
 .case__about { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
-.case__papers { display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+.case__paper { font-size: 15px; line-height: 1.45; }
+.case__paper + .case__meta { margin-top: 20px; }
 .case__meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 24px;
-  margin-top: 20px;
   font-size: 14px;
 }
 @media (max-width: 559px) { .case__meta { grid-template-columns: 1fr; } }
@@ -432,7 +432,7 @@ img { display: block; max-width: 100%; }
 .case__figure figcaption { max-width: 600px; margin: 12px auto 0; font-size: 13px; color: var(--ink-2); text-align: center; }
 
 .case__section { margin-top: 56px; }
-.case__section h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
+.case__heading { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
 
 .case__method { margin-top: 14px; border-top: 1px solid var(--line); }
 .case__method div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
@@ -455,12 +455,21 @@ img { display: block; max-width: 100%; }
   font-size: 14px;
   font-weight: 600;
 }
-.case__findings h3 { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
+.case__finding-title { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
 .case__findings p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .case__findings .case__figure { margin-top: 20px; }
 @media (max-width: 559px) { .case__findings .case__figure { margin-left: -40px; } }
 
-.case__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px; }
+.case__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+
+/* Cases with several papers: one block per study */
+.case__study { margin-top: 64px; padding-top: 32px; border-top: 2px solid var(--ink); }
+.case__study-label { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.case__study h2 { margin-top: 6px; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.case__study-paper { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.case__study .case__section { margin-top: 32px; }
+.case__study .case__heading { font-size: 19px; letter-spacing: -0.015em; }
+.case__study .case__finding-title { font-size: 18px; }
 
 .case__nav {
   display: grid;
