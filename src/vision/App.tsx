@@ -424,7 +424,7 @@ function StudyBody({ s, H }: { s: Study; H: "h2" | "h3" }) {
   return (
     <>
       <section className="case__section">
-        <H className="case__heading">How we studied it</H>
+        <H className="case__heading">Research methods</H>
         <dl className="case__method">
           {s.method.map((m) => (
             <div key={m.label}>
