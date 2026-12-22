@@ -241,7 +241,7 @@ export const works: Work[] = [
     title: "Can Games Open Up Debate on AI Ethics?",
     venue: "AIED ’25, ICLS ’25",
     // SoP
-    line: "Structured dialogue games brought diverse viewpoints to the table, yet many groups reached premature agreement without examining the value tensions underneath.",
+    line: "Dialogue games brought diverse viewpoints to the table, yet many groups agreed before examining the value tensions underneath.",
     image: thumb("pic.C.Dilemmas in.png"),
     alt: "Screens of The Desk: Dilemmas in AI Ethics.",
     pubs: [
@@ -255,11 +255,6 @@ export const works: Work[] = [
         venue: "ICLS 2025",
         href: "https://doi.org/10.22318/icls2025.945127",
       },
-      {
-        title: "AI 윤리교육을 위한 대화형 게임 설계: 집단 의사결정을 통한 윤리 담화 지원",
-        venue: "Journal of Educational Information and Media Research, 2025",
-        href: "http://dx.doi.org/10.15833/KAFEIAM.31.5.2033",
-      },
     ],
   },
   {
@@ -267,7 +262,7 @@ export const works: Work[] = [
     title: "Can an AI Peer Spark Productive Disagreement?",
     venue: "UIST ’25 Adjunct",
     // UIST 2.1
-    line: "A peer agent that takes the opposing side when players agree, and backs the less confident side when they don’t, so groups face different views before they decide.",
+    line: "A peer agent that disagrees when players agree, and backs the less confident side when they don’t.",
     image: thumb("pic.P.Your Thoughtful.png"),
     alt: "System diagram of the peer agent, from player input to the agent’s response.",
     pubs: [
@@ -283,7 +278,7 @@ export const works: Work[] = [
     title: "Should AI Take a Side in Group Decisions?",
     venue: "M.A. thesis, KAEIM ’26 Best Paper",
     // SoP + original portfolio
-    line: "An AI teammate that contributed its own perspective broadened the ideas groups explored and led to more integrative decisions; a process-supporting agent did not improve on human-only groups.",
+    line: "An AI teammate with its own perspective broadened the ideas groups explored and led to more integrative decisions.",
     image: thumb("pic.C.논쟁문제 의사결정.png"),
     alt: "Box plots comparing discussion and decision measures across three conditions.",
     pubs: [
@@ -299,7 +294,7 @@ export const works: Work[] = [
     title: "What Makes Ethical Discussions Productive?",
     venue: "LAK ’26, IEEE ICALT ’26",
     // LAK abstract + ICALT abstract
-    line: "Productive ethical discussion draws on emotion as well as reasoning: experiential arguments and acknowledged ambiguity predicted higher quality, and sessions where feeling and reasoning coexisted reached deeper dialogue.",
+    line: "Discussions were stronger when groups shared emotions, acknowledged ambiguity, and brought feeling and reasoning together.",
     image: thumb("pic.C.Productive Discussion.png"),
     alt: "Ordered networks of discussion moves in high- and low-quality discussion groups.",
     pubs: [
@@ -315,30 +310,14 @@ export const works: Work[] = [
         award: "Best Student Paper Nominee",
       },
     ],
-  },];
-
-// CV titles; links go to the papers.
-export const otherWork: { title: string; venue: string; href: string }[] = [
-  {
-    title: "How Learners Engage with an LLM-Based Pedagogical Conversational Agent During Music Form Analysis",
-    venue: "CHI ’26 EA",
-    href: "https://doi.org/10.1145/3772363.3798900",
-  },
-  {
-    title: "Bridging Literacy with AI: AI-Integrated Digital Textbook for Deaf and Hard-of-Hearing Students",
-    venue: "IDC ’25 EA",
-    href: "https://doi.org/10.1145/3713043.3731489",
-  },
-  {
-    title: "What Do University Students Say About ChatGPT? A Topic Modeling of Perception on GenAI in Academic Writing",
-    venue: "ICCE ’24, Best Poster",
-    href: "https://doi.org/10.58459/icce.2024.5029",
   },
 ];
 
 // --------------------------------------------------------------- museum ----
 
 export interface MuseumWork {
+  /** Case study id (see museumCases in cases.ts). */
+  id: string;
   title: string;
   /** Format and place, shown under the title. */
   meta: string;
@@ -351,6 +330,7 @@ export interface MuseumWork {
 // Text from the live apps (screenshots taken Dec 2026).
 export const museumWorks: MuseumWork[] = [
   {
+    id: "imagination-on-the-road",
     title: "Imagination on the Road",
     meta: "AR tablet web app · Seoul Robot & AI Museum",
     line: "Children color a paper car, scan it with a tablet, and watch their own 3D car drive itself along the road in front of them in AR.",
@@ -359,6 +339,7 @@ export const museumWorks: MuseumWork[] = [
     href: "https://mobility-ar.vercel.app/show.html",
   },
   {
+    id: "autonomous-mobility-tour",
     title: "Autonomous Mobility Tour",
     meta: "Self-guided tour web app · Seoul Robot & AI Museum",
     line: "A bilingual self-guided tour: visitors tap an exhibit on a photo of the room, then go to the real thing, where short steps with prompts and hints guide them to look closer. A quiz closes the tour.",

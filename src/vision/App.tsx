@@ -13,15 +13,14 @@ import {
   evidence,
   messages,
   modeLabel,
-  otherWork,
   speakerName,
   vision as baseVision,
   works as baseWorks,
 } from "./data";
 import type { AnchorId, DialogueMode, Message, Speaker } from "./data";
 import { currentVariant, variantOverrides } from "./variants";
-import { cases, getCase } from "./cases";
-import type { CaseFigure, CaseStudy, Study } from "./cases";
+import { cases, getCase, getMuseumCase, museumCases } from "./cases";
+import type { CaseFigure, CaseFinding, CaseStudy, MuseumCase, Study } from "./cases";
 
 // Apply the page variant (/vision/ = dialogue, /portfolio/ = STEM).
 const overrides = variantOverrides[currentVariant()];
@@ -418,9 +417,23 @@ function Figure({ f }: { f: CaseFigure }) {
   );
 }
 
+/** Numbered takeaways, each with an optional figure. */
+function Findings({ list, H = "h3" }: { list: CaseFinding[]; H?: "h3" | "h4" }) {
+  return (
+    <ol className="case__findings">
+      {list.map((f) => (
+        <li key={f.title}>
+          <H className="case__finding-title">{f.title}</H>
+          <p>{f.text}</p>
+          {f.figure && <Figure f={f.figure} />}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** One study: method, findings, paper links. `H` is the section heading level. */
 function StudyBody({ s, H }: { s: Study; H: "h2" | "h3" }) {
-  const FindingTitle = H === "h2" ? "h3" : "h4";
   return (
     <>
       <section className="case__section">
@@ -438,15 +451,7 @@ function StudyBody({ s, H }: { s: Study; H: "h2" | "h3" }) {
 
       <section className="case__section">
         <H className="case__heading">Key findings</H>
-        <ol className="case__findings">
-          {s.findings.map((f) => (
-            <li key={f.title}>
-              <FindingTitle className="case__finding-title">{f.title}</FindingTitle>
-              <p>{f.text}</p>
-              {f.figure && <Figure f={f.figure} />}
-            </li>
-          ))}
-        </ol>
+        <Findings list={s.findings} H={H === "h2" ? "h3" : "h4"} />
       </section>
 
       {s.links.length > 0 && (
@@ -462,30 +467,71 @@ function StudyBody({ s, H }: { s: Study; H: "h2" | "h3" }) {
   );
 }
 
-function CaseView({ study }: { study: CaseStudy }) {
-  const multi = study.studies.length > 1;
-  const i = cases.findIndex((c) => c.id === study.id);
-  const prev = cases[(i - 1 + cases.length) % cases.length];
-  const next = cases[(i + 1) % cases.length];
+interface CaseEntry {
+  id: string;
+  title: string;
+  short: string;
+  meta: { label: string; value: string }[];
+}
+
+/** Shared frame of a case page: title, overview, body, details, previous/next. */
+function CasePage({ entry, all, back, paper, children }: { entry: CaseEntry; all: CaseEntry[]; back: { href: string; label: string }; paper?: string; children: ReactNode }) {
+  const i = all.findIndex((c) => c.id === entry.id);
+  const prev = all[(i - 1 + all.length) % all.length];
+  const next = all[(i + 1) % all.length];
 
   return (
     <motion.main
       id="top"
-      key={study.id}
+      key={entry.id}
       className="case"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: EASE }}
     >
-      <a href="#work" className="case__back">
-        <span aria-hidden="true">‹</span> All projects
+      <a href={back.href} className="case__back">
+        <span aria-hidden="true">‹</span> {back.label}
       </a>
-      <h1 className="case__title">{study.title}</h1>
+      <h1 className="case__title">{entry.title}</h1>
       <section className="case__short" aria-labelledby="case-short">
-        <h2 id="case-short">In short</h2>
-        <p>{study.short}</p>
+        <h2 id="case-short">Overview</h2>
+        <p>{entry.short}</p>
       </section>
 
+      {children}
+
+      <section className="case__about" aria-label="About this project">
+        {paper && <p className="case__paper">{paper}</p>}
+        <dl className="case__meta">
+          {entry.meta.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <nav className="case__nav" aria-label="More case studies">
+        {prev.id !== next.id && (
+          <a href={CASE(prev.id)}>
+            <span className="case__nav-label">Previous</span>
+            {prev.title}
+          </a>
+        )}
+        <a href={CASE(next.id)} className="case__nav-next">
+          <span className="case__nav-label">Next</span>
+          {next.title}
+        </a>
+      </nav>
+    </motion.main>
+  );
+}
+
+function CaseView({ study }: { study: CaseStudy }) {
+  const multi = study.studies.length > 1;
+  return (
+    <CasePage entry={study} all={cases} back={{ href: "#work", label: "All projects" }} paper={multi ? undefined : study.studies[0].paper}>
       {study.studies.map((s, n) =>
         multi ? (
           <section key={s.label} className="case__study" aria-labelledby={`study-${n + 1}`}>
@@ -500,31 +546,54 @@ function CaseView({ study }: { study: CaseStudy }) {
           <StudyBody key={s.label} s={s} H="h2" />
         ),
       )}
-
-      <section className="case__about" aria-label="About this project">
-        {!multi && <p className="case__paper">{study.studies[0].paper}</p>}
-        <dl className="case__meta">
-          {study.meta.map((m) => (
-            <div key={m.label}>
-              <dt>{m.label}</dt>
-              <dd>{m.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <nav className="case__nav" aria-label="More case studies">
-        <a href={CASE(prev.id)}>
-          <span className="case__nav-label">Previous</span>
-          {prev.title}
-        </a>
-        <a href={CASE(next.id)} className="case__nav-next">
-          <span className="case__nav-label">Next</span>
-          {next.title}
-        </a>
-      </nav>
-    </motion.main>
+    </CasePage>
   );
+}
+
+function MuseumCaseView({ item }: { item: MuseumCase }) {
+  return (
+    <CasePage entry={item} all={museumCases} back={{ href: "#museum", label: "At the museum" }}>
+      <section className="case__section">
+        <h2 className="case__heading">Problems</h2>
+        <Findings list={item.problems} />
+      </section>
+      <section className="case__section">
+        <h2 className="case__heading">Solution</h2>
+        <Findings list={item.solution} />
+      </section>
+      <p className="case__links">
+        <a href={item.demo} className="btn" target="_blank" rel="noreferrer">
+          Demo ↗
+        </a>
+      </p>
+    </CasePage>
+  );
+}
+
+/** A sideways-scrolling row of cards: arrow buttons move it one card at a time. */
+function useCardRow(reduced: boolean) {
+  const [el, ref] = useState<HTMLUListElement | null>(null);
+  const [edge, setEdge] = useState({ atStart: true, atEnd: false });
+  useEffect(() => {
+    if (!el) return;
+    const update = () =>
+      setEdge({ atStart: el.scrollLeft <= 4, atEnd: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [el]);
+  const move = (dir: 1 | -1) => {
+    const [a, b] = el?.children ?? [];
+    if (!el || !a || !b) return;
+    const step = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    el.scrollBy({ left: dir * step, behavior: reduced ? "auto" : "smooth" });
+  };
+  return { ref, move, ...edge };
 }
 
 /** Related publications: always open on wider screens, a tap-to-open list on phones. */
@@ -553,6 +622,7 @@ export default function App() {
   const floating = useMediaQuery("(min-width: 1200px)");
   const touch = useMediaQuery("(hover: none)");
   const phone = useMediaQuery("(max-width: 599px)");
+  const row = useCardRow(reduced);
   const [active, setActive] = useState<AnchorId | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -625,12 +695,14 @@ export default function App() {
   }, [sheetOpen]);
 
   const hash = useHash();
-  const study = hash.startsWith("#case/") ? getCase(hash.slice("#case/".length)) : undefined;
+  const caseId = hash.startsWith("#case/") ? hash.slice("#case/".length) : null;
+  const study = getCase(caseId);
+  const museumCase = getMuseumCase(caseId);
 
   // Opening a case study starts at its top; returning to the home sections
   // (e.g. "#work") scrolls to that section once it has rendered again.
   useEffect(() => {
-    if (study) {
+    if (study || museumCase) {
       window.scrollTo({ top: 0 });
       setSheetOpen(false);
       return;
@@ -638,7 +710,7 @@ export default function App() {
     if (/^#[a-z]+$/.test(hash)) {
       requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     }
-  }, [hash, study]);
+  }, [hash, study, museumCase]);
 
   const mode = active ? evidence[active].mode : null;
   const { profile, cv } = siteData;
@@ -664,6 +736,8 @@ export default function App() {
 
       {study ? (
         <CaseView study={study} />
+      ) : museumCase ? (
+        <MuseumCaseView item={museumCase} />
       ) : (
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
@@ -700,10 +774,20 @@ export default function App() {
         </section>
 
         <section id="work" className="work" aria-labelledby="work-title">
-          <h2 id="work-title" className="sec-title">
-            Selected Projects
-          </h2>
-          <ul className="work__grid">
+          <div className="work__head">
+            <h2 id="work-title" className="sec-title">
+              Selected Projects
+            </h2>
+            <div className="work__arrows">
+              <button type="button" aria-label="Previous projects" disabled={row.atStart} onClick={() => row.move(-1)}>
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button type="button" aria-label="Next projects" disabled={row.atEnd} onClick={() => row.move(1)}>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <ul className="work__grid work__grid--row" ref={row.ref}>
             {works.map((w) => (
               <li key={w.id}>
                 <article className="wcard">
@@ -749,17 +833,11 @@ export default function App() {
             ))}
           </ul>
 
-          <h3 className="other__title">More publications</h3>
-          <ul className="other">
-            {otherWork.map((o) => (
-              <li key={o.href}>
-                <a href={o.href} className="other__item" target="_blank" rel="noreferrer">
-                  <span>{o.title}</span>
-                  <span className="other__venue">{o.venue}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="other">
+            <a href="/#/publications" className="btn" target="_blank" rel="noopener">
+              More publications <span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          </p>
         </section>
 
         <section id="museum" className="work museum" aria-labelledby="museum-title">
@@ -769,18 +847,18 @@ export default function App() {
           <p className="museum__intro">{museumIntro}</p>
           <ul className="work__grid">
             {museumWorks.map((m) => (
-              <li key={m.href}>
+              <li key={m.id}>
                 <article className="wcard">
-                  <a href={m.href} className="wcard__main" target="_blank" rel="noreferrer">
+                  <a href={CASE(m.id)} className="wcard__main">
                     <span className="wcard__img">
                       <img src={m.image} alt={m.alt} loading="lazy" />
                     </span>
                     <span className="wcard__title">{m.title}</span>
                     <span className="wcard__venue">{m.meta}</span>
                     <span className="wcard__line">{m.line}</span>
-                    <span className="link">
-                      Demo <span aria-hidden="true">↗</span>
-                    </span>
+                  </a>
+                  <a href={m.href} className="link" target="_blank" rel="noreferrer" aria-label={`${m.title} demo`}>
+                    Demo <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               </li>
@@ -807,7 +885,7 @@ export default function App() {
       </main>
       )}
 
-      {!floating && !study && (
+      {!floating && !study && !museumCase && (
         <AnimatePresence>
           {sheetOpen && active && (
             <>
