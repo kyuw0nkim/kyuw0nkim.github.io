@@ -238,7 +238,7 @@ const thumb = (f: string) => `/thumbnails/${encodeURIComponent(f)}`;
 export const works: Work[] = [
   {
     id: "ai-ethics-games",
-    title: "AI Ethics Through Play",
+    title: "Can Games Open Up Debate on AI Ethics?",
     venue: "AIED ’25, ICLS ’25",
     // SoP
     line: "Structured dialogue games brought diverse viewpoints to the table, yet many groups reached premature agreement without examining the value tensions underneath.",
@@ -262,11 +262,26 @@ export const works: Work[] = [
       },
     ],
   },
-
+  {
+    id: "your-thoughtful-opponent",
+    title: "Can an AI Peer Spark Productive Disagreement?",
+    venue: "UIST ’25 Adjunct",
+    // UIST 2.1
+    line: "A peer agent that takes the opposing side when players agree, and backs the less confident side when they don’t, so groups face different views before they decide.",
+    image: thumb("pic.P.Your Thoughtful.png"),
+    alt: "System diagram of the peer agent, from player input to the agent’s response.",
+    pubs: [
+      {
+        title: "Your Thoughtful Opponent: Embracing Cognitive Conflict with Peer Agent",
+        venue: "UIST 2025 Adjunct",
+        href: "https://doi.org/10.1145/3746058.3758410",
+      },
+    ],
+  },
   {
     id: "agent-roles-in-deliberation",
-    title: "AI in Deliberation",
-    venue: "M.A. thesis, KAEIM ’26 Best Paper, UIST ’25 Adjunct",
+    title: "Should AI Take a Side in Group Decisions?",
+    venue: "M.A. thesis, KAEIM ’26 Best Paper",
     // SoP + original portfolio
     line: "An AI teammate that contributed its own perspective broadened the ideas groups explored and led to more integrative decisions; a process-supporting agent did not improve on human-only groups.",
     image: thumb("pic.C.논쟁문제 의사결정.png"),
@@ -277,16 +292,11 @@ export const works: Work[] = [
         venue: "KAEIM 2026",
         award: "Best Paper Award",
       },
-      {
-        title: "Your Thoughtful Opponent: Embracing Cognitive Conflict with Peer Agent",
-        venue: "UIST 2025 Adjunct",
-        href: "https://doi.org/10.1145/3746058.3758410",
-      },
     ],
   },
   {
     id: "productive-discussion-moves",
-    title: "Productive Discussion Moves",
+    title: "What Makes Ethical Discussions Productive?",
     venue: "LAK ’26, IEEE ICALT ’26",
     // LAK abstract + ICALT abstract
     line: "Productive ethical discussion draws on emotion as well as reasoning: experiential arguments and acknowledged ambiguity predicted higher quality, and sessions where feeling and reasoning coexisted reached deeper dialogue.",
@@ -341,12 +351,12 @@ export interface MuseumWork {
 // Text from the live apps (screenshots taken Dec 2026).
 export const museumWorks: MuseumWork[] = [
   {
-    title: "Imagination on the Road (도로 위의 상상)",
+    title: "Imagination on the Road",
     meta: "AR tablet web app · Seoul Robot & AI Museum",
     line: "Children color a paper car, scan it with a tablet, and watch their own 3D car drive itself along the road in front of them in AR.",
     image: "/museum/mobility-ar.jpg",
-    alt: "Start screen of Imagination on the Road: scan your drawing, check your car, drive it on the road.",
-    href: "https://mobility-ar.vercel.app/",
+    alt: "Children’s hand-colored cars, each with a handwritten name tag, driving as 3D models past the dome-shaped museum.",
+    href: "https://mobility-ar.vercel.app/show.html",
   },
   {
     title: "Autonomous Mobility Tour",

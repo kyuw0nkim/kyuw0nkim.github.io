@@ -21,7 +21,7 @@ import {
 import type { AnchorId, DialogueMode, Message, Speaker } from "./data";
 import { currentVariant, variantOverrides } from "./variants";
 import { cases, getCase } from "./cases";
-import type { CaseFigure, CaseStudy } from "./cases";
+import type { CaseFigure, CaseStudy, Study } from "./cases";
 
 // Apply the page variant (/vision/ = dialogue, /portfolio/ = STEM).
 const overrides = variantOverrides[currentVariant()];
@@ -418,7 +418,52 @@ function Figure({ f }: { f: CaseFigure }) {
   );
 }
 
+/** One study: method, findings, paper links. `H` is the section heading level. */
+function StudyBody({ s, H }: { s: Study; H: "h2" | "h3" }) {
+  const FindingTitle = H === "h2" ? "h3" : "h4";
+  return (
+    <>
+      <section className="case__section">
+        <H className="case__heading">How we studied it</H>
+        <dl className="case__method">
+          {s.method.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {s.methodFigure && <Figure f={s.methodFigure} />}
+      </section>
+
+      <section className="case__section">
+        <H className="case__heading">Key findings</H>
+        <ol className="case__findings">
+          {s.findings.map((f) => (
+            <li key={f.title}>
+              <FindingTitle className="case__finding-title">{f.title}</FindingTitle>
+              <p>{f.text}</p>
+              {f.figure && <Figure f={f.figure} />}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {s.links.length > 0 && (
+        <p className="case__links">
+          {s.links.map((l) => (
+            <a key={l.href} href={l.href} className="btn" target="_blank" rel="noreferrer">
+              {l.label} ↗
+            </a>
+          ))}
+        </p>
+      )}
+    </>
+  );
+}
+
 function CaseView({ study }: { study: CaseStudy }) {
+  const multi = study.studies.length > 1;
   const i = cases.findIndex((c) => c.id === study.id);
   const prev = cases[(i - 1 + cases.length) % cases.length];
   const next = cases[(i + 1) % cases.length];
@@ -436,60 +481,37 @@ function CaseView({ study }: { study: CaseStudy }) {
         <span aria-hidden="true">‹</span> All projects
       </a>
       <h1 className="case__title">{study.title}</h1>
-      <ul className="case__papers">
-        {study.papers.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
-      <dl className="case__meta">
-        {study.meta.map((m) => (
-          <div key={m.label}>
-            <dt>{m.label}</dt>
-            <dd>{m.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="case__short" aria-labelledby="case-short">
+        <h2 id="case-short">In short</h2>
+        <p>{study.short}</p>
+      </section>
 
-      <Figure f={study.figure} />
-
-      {study.sections.map((s) => (
-        <section key={s.title} className="case__section">
-          <h2>{s.title}</h2>
-          <div className="case__body">
-            {s.body?.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-            {s.steps && (
-              <ol className="case__steps">
-                {s.steps.map((st) => (
-                  <li key={st.title}>
-                    <h3>{st.title}</h3>
-                    <p>{st.text}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {s.points && (
-              <ul className="case__points">
-                {s.points.map((p) => (
-                  <li key={p.slice(0, 40)}>{p}</li>
-                ))}
-              </ul>
-            )}
-            {s.figure && <Figure f={s.figure} />}
-          </div>
-        </section>
-      ))}
-
-      {study.links.length > 0 && (
-        <p className="case__links">
-          {study.links.map((l) => (
-            <a key={l.href} href={l.href} className="btn" target="_blank" rel="noreferrer">
-              {l.label} ↗
-            </a>
-          ))}
-        </p>
+      {study.studies.map((s, n) =>
+        multi ? (
+          <section key={s.label} className="case__study" aria-labelledby={`study-${n + 1}`}>
+            <p className="case__study-label">
+              Study {n + 1} · {s.label}
+            </p>
+            <h2 id={`study-${n + 1}`}>{s.question}</h2>
+            <p className="case__study-paper">{s.paper}</p>
+            <StudyBody s={s} H="h3" />
+          </section>
+        ) : (
+          <StudyBody key={s.label} s={s} H="h2" />
+        ),
       )}
+
+      <section className="case__about" aria-label="About this project">
+        {!multi && <p className="case__paper">{study.studies[0].paper}</p>}
+        <dl className="case__meta">
+          {study.meta.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <nav className="case__nav" aria-label="More case studies">
         <a href={CASE(prev.id)}>
@@ -757,7 +779,7 @@ export default function App() {
                     <span className="wcard__venue">{m.meta}</span>
                     <span className="wcard__line">{m.line}</span>
                     <span className="link">
-                      Try it <span aria-hidden="true">↗</span>
+                      Demo <span aria-hidden="true">↗</span>
                     </span>
                   </a>
                 </article>
