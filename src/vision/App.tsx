@@ -527,6 +527,32 @@ function CaseView({ study }: { study: CaseStudy }) {
   );
 }
 
+/** A sideways-scrolling row of cards: arrow buttons move it one card at a time. */
+function useCardRow(reduced: boolean) {
+  const [el, ref] = useState<HTMLUListElement | null>(null);
+  const [edge, setEdge] = useState({ atStart: true, atEnd: false });
+  useEffect(() => {
+    if (!el) return;
+    const update = () =>
+      setEdge({ atStart: el.scrollLeft <= 4, atEnd: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [el]);
+  const move = (dir: 1 | -1) => {
+    const [a, b] = el?.children ?? [];
+    if (!el || !a || !b) return;
+    const step = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    el.scrollBy({ left: dir * step, behavior: reduced ? "auto" : "smooth" });
+  };
+  return { ref, move, ...edge };
+}
+
 /** Related publications: always open on wider screens, a tap-to-open list on phones. */
 function PubsBox({ phone, count, children }: { phone: boolean; count: number; children: ReactNode }) {
   if (phone)
@@ -553,6 +579,7 @@ export default function App() {
   const floating = useMediaQuery("(min-width: 1200px)");
   const touch = useMediaQuery("(hover: none)");
   const phone = useMediaQuery("(max-width: 599px)");
+  const row = useCardRow(reduced);
   const [active, setActive] = useState<AnchorId | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -700,10 +727,20 @@ export default function App() {
         </section>
 
         <section id="work" className="work" aria-labelledby="work-title">
-          <h2 id="work-title" className="sec-title">
-            Selected Projects
-          </h2>
-          <ul className="work__grid">
+          <div className="work__head">
+            <h2 id="work-title" className="sec-title">
+              Selected Projects
+            </h2>
+            <div className="work__arrows">
+              <button type="button" aria-label="Previous projects" disabled={row.atStart} onClick={() => row.move(-1)}>
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button type="button" aria-label="Next projects" disabled={row.atEnd} onClick={() => row.move(1)}>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <ul className="work__grid work__grid--row" ref={row.ref}>
             {works.map((w) => (
               <li key={w.id}>
                 <article className="wcard">
