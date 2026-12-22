@@ -299,3 +299,107 @@ export const cases: CaseStudy[] = [
 ];
 
 export const getCase = (id: string | null) => cases.find((c) => c.id === id);
+
+// ---------------------------------------------------------------- museum ----
+// Problems come from Kyuwon's view as a museum educator; the solution is described
+// from the live apps (Dec 2026).
+
+export interface MuseumCase {
+  id: string;
+  title: string;
+  short: string;
+  problems: CaseFinding[];
+  solution: CaseFinding[];
+  meta: { label: string; value: string }[];
+  demo: string;
+}
+
+// Same order as `museumWorks` in data.ts.
+export const museumCases: MuseumCase[] = [
+  {
+    id: "imagination-on-the-road",
+    title: "Imagination on the Road",
+    short: "Children color a paper car and watch it drive itself in AR, so self-driving becomes something they make, not just something they look at.",
+    problems: [
+      {
+        title: "Too little for children to do themselves",
+        text: "The museum had few exhibits that children could experience hands-on.",
+      },
+      {
+        title: "Digital exhibits often stop at the screen",
+        text: "Children watch or tap, but rarely get to make something of their own.",
+      },
+    ],
+    solution: [
+      {
+        title: "It starts on paper",
+        text: "Children color a car by hand, then scan the drawing with a tablet.",
+        figure: {
+          src: "/museum/mobility-ar-start.jpg",
+          alt: "Start screen with three steps: scan your drawing, check your car, drive it on the road.",
+          caption: "Start screen: scan the drawing, check the car, drive it on the road.",
+        },
+      },
+      {
+        title: "Their own car drives itself",
+        text: "The drawing becomes a 3D car that drives along the road in front of them in AR.",
+      },
+      {
+        title: "Every car joins a shared parade",
+        text: "Finished cars drive past the museum together on a display, and families can open the parade on a phone at home.",
+        figure: {
+          src: "/museum/mobility-ar.jpg",
+          alt: "Children’s hand-colored cars, each with a handwritten name tag, driving past the dome-shaped museum.",
+          caption: "The parade of cars children made.",
+        },
+      },
+    ],
+    meta: [
+      { label: "Format", value: "AR tablet web app" },
+      { label: "Where", value: "Seoul Robot & AI Museum" },
+    ],
+    demo: "https://mobility-ar.vercel.app/show.html",
+  },
+  {
+    id: "autonomous-mobility-tour",
+    title: "Autonomous Mobility Tour",
+    short: "A bilingual self-guided tour that applies micro-scaffolding: it breaks exploring an exhibit into small steps, with hints when visitors want them.",
+    problems: [
+      {
+        title: "Exhibits are easy to walk past",
+        text: "Without a guide, visitors may not know what to look for or how to look closer.",
+      },
+    ],
+    solution: [
+      {
+        title: "One small step at a time",
+        text: "Every exhibit follows the same five steps: Approach, Engage, Experience, Reflect, and Next.",
+      },
+      {
+        title: "Help when visitors want it",
+        text: "A step asks a single question, such as “Can you find the sensors?”, and keeps the hint hidden until visitors ask for it.",
+        figure: {
+          src: "/museum/tour-hint.jpg",
+          alt: "Engage step for the driving diorama, asking visitors to find the sensors, with a Show Hint button.",
+          caption: "A question first, with an optional hint.",
+        },
+      },
+      {
+        title: "Always back to the real thing",
+        text: "The app sends visitors to the exhibit itself: walk up to it, find a detail on the mural, watch what the car does.",
+        figure: {
+          src: "/museum/tour-mural.jpg",
+          alt: "Experience step for the mural, with rings marking details to find on the real wall.",
+          caption: "Finding details on the real mural. Artwork by Jisoo Choi.",
+        },
+      },
+    ],
+    meta: [
+      { label: "Format", value: "Self-guided tour web app, Korean and English" },
+      { label: "Where", value: "Seoul Robot & AI Museum" },
+    ],
+    demo: "https://raim-mobility-tour.vercel.app/",
+  },
+];
+
+export const getMuseumCase = (id: string | null) => museumCases.find((c) => c.id === id);

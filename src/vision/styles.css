@@ -374,7 +374,7 @@ img { display: block; max-width: 100%; }
 .wcard__role { margin: 10px 6px 0; font-size: 13px; line-height: 1.45; }
 .wcard__role-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-3); }
 .wcard__line { flex: 1; margin: 10px 6px 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.wcard .link { margin: 14px 6px 0; }
+.wcard .link { align-self: flex-start; margin: 14px 6px 0; }
 .wcard__pubs { margin: 18px 6px 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .wcard__pubs h3 { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .wcard__pubs ul { display: grid; gap: 10px; margin-top: 10px; }
@@ -500,7 +500,7 @@ img { display: block; max-width: 100%; }
 }
 .case__nav a { display: grid; gap: 2px; font-size: 17px; font-weight: 600; }
 .case__nav a:hover { color: #0066cc; }
-.case__nav-next { text-align: right; }
+.case__nav-next { grid-column: 2; text-align: right; }
 .case__nav-label { font-size: 13px; font-weight: 400; color: var(--ink-2); }
 
 /* ---------------------------------------------------------------- phones */
