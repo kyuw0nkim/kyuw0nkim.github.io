@@ -845,7 +845,7 @@ export default function App() {
             At the museum
           </h2>
           <p className="museum__intro">{museumIntro}</p>
-          <ul className="work__grid">
+          <ul className={phone ? "work__grid work__grid--row" : "work__grid"}>
             {museumWorks.map((m) => (
               <li key={m.id}>
                 <article className="wcard">
