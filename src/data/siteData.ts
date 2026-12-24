@@ -7,10 +7,8 @@ export const siteData: SiteData = {
   // =========================================================================
   profile: {
     name: "Kyuwon Kim",
-    title: "Master's student",
-    lab: "Interaction Design for Learning Lab",
-    department: "Department of Educational Technology",
-    university: "Ewha Womans University",
+    title: "Museum Educator",
+    organization: "Seoul Robot & AI Museum",
 
     // 프로필 이미지: public/ 폴더에 이미지를 올리고 경로를 입력하세요.
     // 예: profileImage: "/profile.jpg"
