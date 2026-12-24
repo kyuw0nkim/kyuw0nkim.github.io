@@ -6,16 +6,17 @@
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://kyuwonkim.com/vision/" />
     <script>
-      // /portfolio/ now redirects to /vision/, keeping any hash.
+      // /portfolio/ now redirects to /vision/, keeping any query (UTM tags) and hash.
       // Old links used the original portfolio's hash routes (/portfolio/#/works/<id>):
       // open the matching case study on /vision/ when there is one; otherwise go to /portfolio-o/.
       (function () {
         var h = location.hash;
-        var target = "/vision/" + h;
+        var q = location.search;
+        var target = "/vision/" + q + h;
         if (h.indexOf("#/") === 0) {
           var cases = ["productive-discussion-moves", "agent-roles-in-deliberation", "your-thoughtful-opponent", "ai-ethics-games"];
           var id = h.indexOf("#/works/") === 0 ? h.slice(8) : "";
-          target = cases.indexOf(id) !== -1 ? "/vision/#case/" + id : "/portfolio-o/" + h;
+          target = cases.indexOf(id) !== -1 ? "/vision/" + q + "#case/" + id : "/portfolio-o/" + q + h;
         }
         location.replace(target);
       })();

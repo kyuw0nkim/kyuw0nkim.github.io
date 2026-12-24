@@ -12,8 +12,10 @@
  *     mailto clicks, publication views, scroll depth, section engagement.
  *  4. The visitor's network (the organisation that owns their IP, e.g.
  *     "Seoul National University") is looked up once per session and attached
- *     to every later event. GA4 itself no longer exposes this. Only the
- *     organisation name and the registrable domain are sent — never the IP.
+ *     to every event. The first events wait up to NETWORK_WAIT_MS for the
+ *     lookup so the landing page_view carries it too. GA4 itself no longer
+ *     exposes this. Only the organisation name and the registrable domain are
+ *     sent — never the IP.
  *
  * Custom dimensions to register in GA4 Admin → Custom definitions (event scope):
  *   referrer_domain, referrer_type,
@@ -208,9 +210,30 @@ function loadStoredNetwork(): NetworkInfo | null {
   }
 }
 
+/* Events recorded while the lookup is running, sent together once it settles. */
+const NETWORK_WAIT_MS = 1000;
+let heldEvents: Array<{ name: string; payload: EventParams }> | null = null;
+
+function releaseEvents() {
+  const events = heldEvents;
+  heldEvents = null;
+  events?.forEach(({ name, payload }) => sendEvent(name, payload));
+}
+
+function holdEvents() {
+  heldEvents = [];
+  window.setTimeout(releaseEvents, NETWORK_WAIT_MS);
+  // Leaving before the lookup finishes must not lose the visit.
+  window.addEventListener("pagehide", releaseEvents);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") releaseEvents();
+  });
+}
+
 /**
  * Look up the visitor's network once per session, then send a
- * `visitor_network` event and attach the result to every later event.
+ * `visitor_network` event and attach the result to every event.
+ * Call it before the first trackPageView.
  */
 export async function initVisitorNetwork() {
   if (typeof window === "undefined" || cachedNetwork) return;
@@ -219,6 +242,7 @@ export async function initVisitorNetwork() {
     cachedNetwork = stored;
     return;
   }
+  holdEvents();
   try {
     const res = await fetch(NETWORK_LOOKUP_URL, { headers: { Accept: "application/json" } });
     if (!res.ok) return;
@@ -237,6 +261,8 @@ export async function initVisitorNetwork() {
     trackEvent("visitor_network", {});
   } catch {
     /* blocked by an ad blocker or offline — skip silently */
+  } finally {
+    releaseEvents();
   }
 }
 
@@ -255,6 +281,13 @@ function getReferrer(): ParsedReferrer {
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 
+function sendEvent(name: string, payload: EventParams) {
+  const merged: EventParams = { ...cachedNetwork, ...payload };
+  // Drop undefined values so they don't clutter GA4 reports.
+  Object.keys(merged).forEach((k) => merged[k] === undefined && delete merged[k]);
+  window.gtag?.("event", name, merged);
+}
+
 export function trackEvent(name: string, params: EventParams = {}) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
   const referrer = getReferrer();
@@ -263,12 +296,10 @@ export function trackEvent(name: string, params: EventParams = {}) {
     referrer_domain: referrer.domain,
     referrer_type: referrer.type,
     ...utm,
-    ...cachedNetwork,
     ...params,
   };
-  // Drop undefined values so they don't clutter GA4 reports.
-  Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
-  window.gtag("event", name, payload);
+  if (heldEvents) heldEvents.push({ name, payload });
+  else sendEvent(name, payload);
 }
 
 /**
@@ -277,13 +308,13 @@ export function trackEvent(name: string, params: EventParams = {}) {
  * into page_location so each page shows up separately. The original query
  * string is kept so UTM tags on the landing URL still attribute the session.
  */
-export function trackPageView(pagePath: string) {
+export function trackPageView(pagePath: string, title?: string) {
   if (typeof window === "undefined") return;
   const path = pagePath.split("?")[0].split("#")[0] || "/";
   trackEvent("page_view", {
     page_location: window.location.origin + path + window.location.search,
     page_path: path,
-    page_title: document.title,
+    page_title: title ?? document.title,
   });
 }
 
@@ -313,6 +344,21 @@ export function trackCvDownload(url: string) {
 
 export function trackEmailClick(address: string) {
   trackEvent("email_click", { link_url: `mailto:${address}` });
+}
+
+/** Record clicks on CV, email and external links anywhere on the page. Returns a cleanup function. */
+export function trackLinkClicks(cvUrl: string) {
+  const cvHref = new URL(cvUrl, window.location.href).href;
+  const onClick = (e: MouseEvent) => {
+    const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
+    if (!link) return;
+    if (link.href === cvHref) trackCvDownload(cvUrl);
+    else if (link.protocol === "mailto:") trackEmailClick(link.pathname);
+    else if (/^https?:$/.test(link.protocol) && link.origin !== window.location.origin)
+      trackOutbound(link.href, link.getAttribute("aria-label") ?? link.textContent?.trim());
+  };
+  document.addEventListener("click", onClick);
+  return () => document.removeEventListener("click", onClick);
 }
 
 export function trackPublicationView(paperId: string, title?: string) {

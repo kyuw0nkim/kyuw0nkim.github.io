@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteData } from "@/data/siteData";
+import { initVisitorNetwork, trackLinkClicks, trackPageView } from "@/lib/analytics";
 import {
   greeting,
   museumIntro,
@@ -698,6 +699,17 @@ export default function App() {
   const caseId = hash.startsWith("#case/") ? hash.slice("#case/".length) : null;
   const study = getCase(caseId);
   const museumCase = getMuseumCase(caseId);
+
+  // Analytics: the page and each case study count as separate pages.
+  useEffect(() => {
+    void initVisitorNetwork();
+    return trackLinkClicks(siteData.cv.cvUrl);
+  }, []);
+  const openCase = study ?? museumCase;
+  useEffect(() => {
+    if (openCase) trackPageView(`/vision/case/${openCase.id}`, openCase.title);
+    else trackPageView("/vision/");
+  }, [openCase]);
 
   // Opening a case study starts at its top; returning to the home sections
   // (e.g. "#work") scrolls to that section once it has rendered again.
