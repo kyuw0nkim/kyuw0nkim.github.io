@@ -51,9 +51,7 @@ export function ProfileSidebar() {
         {/* Affiliation */}
         <div className="text-center lg:text-left space-y-0.5 mb-6">
           <p className="text-muted-foreground">{profile.title}</p>
-          <p className="text-foreground font-semibold">{profile.lab}</p>
-          <p className="text-sm text-muted-foreground">{profile.department}</p>
-          <p className="text-sm text-muted-foreground">{profile.university}</p>
+          <p className="text-foreground font-semibold">{profile.organization}</p>
         </div>
 
         {/* Social Icons */}

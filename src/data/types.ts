@@ -4,9 +4,7 @@ export type TextPart = string | { text: string; href: string; tooltip?: string }
 export interface Profile {
   name: string;
   title: string;
-  lab: string;
-  department: string;
-  university: string;
+  organization: string;
   bioParagraphs: TextPart[][];  // array of paragraphs; each paragraph is an array of TextParts
   // 프로필 이미지 경로 (public/ 폴더 기준, 예: "/profile.jpg")
   profileImage?: string;
