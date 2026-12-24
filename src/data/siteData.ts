@@ -25,21 +25,21 @@ export const siteData: SiteData = {
     //   ["안녕하세요 ", { text: "Ewha", href: "https://ewha.ac.kr" }, " 소속입니다."]
     bioParagraphs: [
       [
-        "Hi, I'm Kyuwon, a master's student in Educational Technology at Ewha Womans University. I am currently a member of the ",
+        "Hi, my name is Kyuwon! I earned my master's degree in Educational Technology at Ewha Womans University, where I worked in the ",
         { text: "Interaction Design for Learning Lab", href: "https://idlearning.org", tooltip: "Meet the awesome people I work with👋" },
-        ", advised by ",
+        " advised by ",
         { text: "Prof. Hyo-Jeong So", href: "https://scholar.google.com/citations?user=dI0biU8AAAAJ&hl=en", tooltip: "A researcher I truly admire🍀" },
-        "."
+        ". I am currently working as a museum educator at the Seoul Robot & AI Museum."
       ],
       [
-        "My research explores how human thinking unfolds—and sometimes breaks down—during collaborative dialogue, especially around socially contested topics. I focus on understanding how AI systems can ",
+        "I envision a future where learning environments and technologies empower learners to navigate complex challenges together through dialogue. To realize this vision, my research draws on the learning sciences, human-computer interaction, and learning analytics. I explore how human thinking unfolds, and sometimes breaks down, during collaborative dialogue, and how AI systems can ",
         { text: "recognize these critical moments", href: "https://doi.org/10.48550/arXiv.2601.05651"},
         " and ",
         { text: "intervene", href: "https://doi.org/10.1145/3746058.3758410"},
-        " to sustain and deepen the dialogue. Ultimately, I aim to build learning technologies that support people in thinking together through complex and contested issues."
+        " to sustain and deepen the conversation."
       ],
       [
-        "Outside the lab, I enjoy listening to people's stories, tinkering with design, and watching Let's Play videos. New perspectives always inspire me - so feel free to reach out!"
+        "Outside the lab, I enjoy listening to people's stories, tinkering with design, and watching Let's Play videos. New perspectives always inspire me, so feel free to reach out!"
       ]
     ],
 
