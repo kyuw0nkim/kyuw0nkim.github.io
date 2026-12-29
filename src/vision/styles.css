@@ -481,6 +481,9 @@ img { display: block; max-width: 100%; }
 .case__findings .case__figure { margin-top: 20px; }
 @media (max-width: 559px) { .case__findings .case__figure { margin-left: -40px; } }
 
+.case__prose p { margin-top: 16px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.case__prose .case__figure + p { margin-top: 36px; }
+
 .case__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
 
 /* Cases with several papers: one block per study */

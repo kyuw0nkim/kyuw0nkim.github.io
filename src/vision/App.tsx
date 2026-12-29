@@ -554,13 +554,13 @@ function CaseView({ study }: { study: CaseStudy }) {
 function MuseumCaseView({ item }: { item: MuseumCase }) {
   return (
     <CasePage entry={item} all={museumCases} back={{ href: "#museum", label: "At the museum" }}>
-      <section className="case__section">
-        <h2 className="case__heading">Problems</h2>
-        <Findings list={item.problems} />
+      <section className="case__section case__prose">
+        <h2 className="case__heading">The Problem</h2>
+        <p>{item.problem}</p>
       </section>
-      <section className="case__section">
-        <h2 className="case__heading">Solution</h2>
-        <Findings list={item.solution} />
+      <section className="case__section case__prose">
+        <h2 className="case__heading">Design Approach</h2>
+        {item.approach.map((b) => (typeof b === "string" ? <p key={b}>{b}</p> : <Figure key={b.src} f={b} />))}
       </section>
       <p className="case__links">
         <a href={item.demo} className="btn" target="_blank" rel="noreferrer">
