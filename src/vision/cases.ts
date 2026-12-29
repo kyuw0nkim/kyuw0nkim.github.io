@@ -301,15 +301,15 @@ export const cases: CaseStudy[] = [
 export const getCase = (id: string | null) => cases.find((c) => c.id === id);
 
 // ---------------------------------------------------------------- museum ----
-// Problems come from Kyuwon's view as a museum educator; the solution is described
-// from the live apps (Dec 2026).
+// Text and figure captions are Kyuwon's own wording (Dec 2026).
 
 export interface MuseumCase {
   id: string;
   title: string;
   short: string;
-  problems: CaseFinding[];
-  solution: CaseFinding[];
+  problem: string;
+  /** Paragraphs, with figures placed between them. */
+  approach: (string | CaseFigure)[];
   meta: { label: string; value: string }[];
   demo: string;
 }
@@ -319,39 +319,23 @@ export const museumCases: MuseumCase[] = [
   {
     id: "imagination-on-the-road",
     title: "Imagination on the Road",
-    short: "Children color a paper car and watch it drive itself in AR, so self-driving becomes something they make, not just something they look at.",
-    problems: [
+    short:
+      "Imagination on the Road is an augmented reality experience where children color a paper car and watch it drive itself right in front of them. By bridging physical drawing with AR, the exhibit transforms autonomous driving from a distant technology to observe into something children actively make and bring to life.",
+    problem:
+      "In many science museums, younger visitors have surprisingly few opportunities to engage hands-on. Even when digital exhibits are built with children in mind, the interaction often stops at the screen—watching animations or tapping buttons without ever creating something of their own. The design challenge was to break past passive screen time and give children a genuine sense of authorship over what they see.",
+    approach: [
+      "Rather than starting with a tablet, the experience begins with paper and coloring tools. Children draw and color their own car by hand, then scan the sheet into the app. A simple three-step flow guides them through scanning, checking their creation, and launching it onto the road—keeping the interface intuitive enough that the technology stays in the background while their drawing remains the focus.",
       {
-        title: "Too little for children to do themselves",
-        text: "The museum had few exhibits that children could experience hands-on.",
+        src: "/museum/mobility-ar-start.jpg",
+        alt: "Start screen with three steps: scan your drawing, check your car, drive it on the road.",
+        caption: "The start screen walks children through three clear steps: scan the drawing, check the car, and drive it on the road.",
       },
+      "Once scanned, the flat drawing transforms into a 3D vehicle that navigates the road in front of them in AR. Watching their own colors and patterns move autonomously turns an abstract technical concept into a personal moment of discovery.",
+      "To keep that sense of pride going beyond a single turn, every finished car joins a shared parade. On a museum display, children’s vehicles drive together past a digital version of the dome-shaped museum, each carrying its creator’s handwritten name tag. Families can also open the parade on their phones at home—extending the experience past the museum walls and turning individual drawings into a collective, living showcase.",
       {
-        title: "Digital exhibits often stop at the screen",
-        text: "Children watch or tap, but rarely get to make something of their own.",
-      },
-    ],
-    solution: [
-      {
-        title: "It starts on paper",
-        text: "Children color a car by hand, then scan the drawing with a tablet.",
-        figure: {
-          src: "/museum/mobility-ar-start.jpg",
-          alt: "Start screen with three steps: scan your drawing, check your car, drive it on the road.",
-          caption: "Start screen: scan the drawing, check the car, drive it on the road.",
-        },
-      },
-      {
-        title: "Their own car drives itself",
-        text: "The drawing becomes a 3D car that drives along the road in front of them in AR.",
-      },
-      {
-        title: "Every car joins a shared parade",
-        text: "Finished cars drive past the museum together on a display, and families can open the parade on a phone at home.",
-        figure: {
-          src: "/museum/mobility-ar.jpg",
-          alt: "Children’s hand-colored cars, each with a handwritten name tag, driving past the dome-shaped museum.",
-          caption: "The parade of cars children made.",
-        },
+        src: "/museum/mobility-ar.jpg",
+        alt: "Children’s hand-colored cars, each with a handwritten name tag, driving past the dome-shaped museum.",
+        caption: "Children’s hand-colored cars, each with a handwritten name tag, drive together past the dome-shaped museum.",
       },
     ],
     meta: [
@@ -363,35 +347,23 @@ export const museumCases: MuseumCase[] = [
   {
     id: "autonomous-mobility-tour",
     title: "Autonomous Mobility Tour",
-    short: "A bilingual self-guided tour that applies micro-scaffolding: it breaks exploring an exhibit into small steps, with hints when visitors want them.",
-    problems: [
+    short:
+      "Autonomous Mobility Tour is a bilingual, self-guided experience designed to help museum visitors engage deeply with autonomous driving exhibits without a human docent. Built around the idea of micro-scaffolding, the app breaks open-ended exhibition exploration into small, manageable moments—giving visitors just enough structure to stay curious, while keeping hints tucked away until they actually want them.",
+    problem:
+      "In a busy science museum, complex exhibits are surprisingly easy to walk past. Without a guide to frame what is happening, visitors often glance at a moving vehicle or a detailed mural, miss the underlying mechanics, and move on. Traditional wall labels and audio guides often swing too far in the other direction, front-loading explanations before visitors have even had a chance to look closely. The core design challenge was finding a middle ground: how to guide attention without taking over the experience.",
+    approach: [
+      "To create a rhythm that feels intuitive across different kinds of exhibits, every stop in the tour follows the same five-step sequence: Approach, Engage, Experience, Reflect, and Next. Rather than presenting information all at once, this recurring structure lowers cognitive load and gently shifts visitors from simply noticing an exhibit to actively questioning how it works.",
+      "A central principle behind the interaction design is offering help only when visitors ask for it. Instead of leading with facts, each step opens with a single, focused question—such as “Can you find the sensors?”—and keeps the hint hidden behind a button. That small bit of friction is intentional: it protects the moment of discovery, giving visitors space to observe and hypothesize on their own before reaching for a nudge.",
       {
-        title: "Exhibits are easy to walk past",
-        text: "Without a guide, visitors may not know what to look for or how to look closer.",
+        src: "/museum/tour-hint.jpg",
+        alt: "Engage step for the driving diorama, asking visitors to find the sensors, with a Show Hint button.",
+        caption: "The Engage step for the driving diorama opens with a single question, keeping the hint hidden until requested.",
       },
-    ],
-    solution: [
+      "Equally important was making sure the screen never competed with the physical space. Every prompt is written to send visitors’ eyes back to the real exhibit—inviting them to walk up to the diorama, watch how the car reacts, or spot specific details painted into the wall mural. In this way, the app acts less like a digital textbook and more like a quiet companion pointing at what is right in front of them.",
       {
-        title: "One small step at a time",
-        text: "Every exhibit follows the same five steps: Approach, Engage, Experience, Reflect, and Next.",
-      },
-      {
-        title: "Help when visitors want it",
-        text: "A step asks a single question, such as “Can you find the sensors?”, and keeps the hint hidden until visitors ask for it.",
-        figure: {
-          src: "/museum/tour-hint.jpg",
-          alt: "Engage step for the driving diorama, asking visitors to find the sensors, with a Show Hint button.",
-          caption: "A question first, with an optional hint.",
-        },
-      },
-      {
-        title: "Always back to the real thing",
-        text: "The app sends visitors to the exhibit itself: walk up to it, find a detail on the mural, watch what the car does.",
-        figure: {
-          src: "/museum/tour-mural.jpg",
-          alt: "Experience step for the mural, with rings marking details to find on the real wall.",
-          caption: "Finding details on the real mural. Artwork by Jisoo Choi.",
-        },
+        src: "/museum/tour-mural.jpg",
+        alt: "Experience step for the mural, with rings marking details to find on the real wall.",
+        caption: "The Experience step for the mural uses visual markers to guide visitors toward details on the real wall. Artwork by Jisoo Choi.",
       },
     ],
     meta: [

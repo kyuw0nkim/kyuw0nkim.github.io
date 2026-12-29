@@ -426,7 +426,7 @@ img { display: block; max-width: 100%; }
 }
 .case__short { margin-top: 24px; padding: 20px 24px 22px; border-radius: 10px; background: var(--shaping-soft); }
 .case__short h2 { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.case__short p { margin-top: 6px; font-size: clamp(18px, 2vw, 21px); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; }
+.case__short p { margin-top: 6px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
 
 .case__about { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
 .case__paper { font-size: 15px; line-height: 1.45; }
@@ -480,6 +480,9 @@ img { display: block; max-width: 100%; }
 .case__findings p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .case__findings .case__figure { margin-top: 20px; }
 @media (max-width: 559px) { .case__findings .case__figure { margin-left: -40px; } }
+
+.case__prose p { margin-top: 16px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.case__prose .case__figure + p { margin-top: 36px; }
 
 .case__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
 
